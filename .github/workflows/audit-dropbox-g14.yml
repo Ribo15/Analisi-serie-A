@@ -8,6 +8,7 @@ on:
       - beta/data-predictions-g14.js
       - beta/wallet-excel-g13-final.js
       - index.html
+      - prototypes/lineups/test-client.cjs
       - prototypes/audits/test-dropbox-g14.cjs
       - prototypes/audits/test-dropbox-g14-browser.cjs
       - .github/workflows/audit-dropbox-g14.yml
@@ -31,6 +32,7 @@ jobs:
           node --check beta/data-v14.js
           node --check beta/data-predictions-g14.js
           node --check beta/wallet-excel-g13-final.js
+          node --check prototypes/lineups/test-client.cjs
           node --test prototypes/audits/test-dropbox-g14.cjs
       - name: Installa Playwright
         run: npm install --no-fund --no-audit --no-save playwright@1.56.1

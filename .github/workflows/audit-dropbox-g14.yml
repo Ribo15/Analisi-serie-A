@@ -1,0 +1,49 @@
+name: Audit Excel Dropbox G14 02 dicembre
+on:
+  push:
+    branches:
+      - data/dropbox-g14-20261202
+    paths:
+      - beta/data-v14.js
+      - beta/data-predictions-g14.js
+      - beta/wallet-excel-g13-final.js
+      - index.html
+      - prototypes/audits/test-dropbox-g14.cjs
+      - prototypes/audits/test-dropbox-g14-browser.cjs
+      - .github/workflows/audit-dropbox-g14.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout solo ramo test
+        uses: actions/checkout@v4
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Controlla sintassi e 9 test dei dati
+        run: |
+          node --check beta/data-v14.js
+          node --check beta/data-predictions-g14.js
+          node --check beta/wallet-excel-g13-final.js
+          node --test prototypes/audits/test-dropbox-g14.cjs
+      - name: Installa Playwright
+        run: npm install --no-fund --no-audit --no-save playwright@1.56.1
+      - name: Testa su iPhone e desktop
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/dropbox-g14.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node prototypes/audits/test-dropbox-g14-browser.cjs

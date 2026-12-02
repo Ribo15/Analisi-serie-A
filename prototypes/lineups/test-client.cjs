@@ -14,6 +14,8 @@ for (const path of [
   'beta/data-v12.js',
   'beta/data-v13.js',
   'beta/data-predictions-g13.js',
+  'beta/data-v14.js',
+  'beta/data-predictions-g14.js',
 ]) {
   vm.runInNewContext(fs.readFileSync(path, 'utf8'), ctx, {filename: path});
 }

@@ -27,3 +27,17 @@
   .site-header .header-spacer{min-height:125px}
   .site-header .betwallet-brand-logo{height:125px}
 }
+/* Ricarica sempre disponibile anche nella web app iPhone senza barra Safari */
+.site-header{position:relative}
+.site-header .bw-refresh-data{
+  position:absolute;z-index:5;right:max(12px,calc((100vw - 1120px)/2));top:12px;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 11px;
+  border:1px solid rgba(69,166,255,.46);border-radius:999px;
+  color:#d5eaff;background:rgba(1,13,35,.76);
+  font-size:12px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 2px 12px rgba(0,0,0,.2);cursor:pointer;
+}
+.site-header .bw-refresh-data:focus-visible{outline:2px solid #6cc3ff;outline-offset:3px}
+.site-header .bw-refresh-data:active{background:#06366f}
+.site-header .bw-refresh-data:disabled{opacity:.7;cursor:progress}
+@media (max-width:760px){.site-header .bw-refresh-data{top:8px;right:9px;padding:7px 10px;font-size:11px}}

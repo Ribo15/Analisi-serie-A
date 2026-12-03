@@ -1,0 +1,38 @@
+name: Audit cloud ledger BetWallet
+on:
+  push:
+    branches:
+      - feature/betwallet-cloud-ledger-20261203
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Controlli statici e sintassi
+        run: |
+          node --check app.js
+          node --check patch-v11.8.6.js
+          node --check cloud-wallet/ledger.js
+          node --check cloud-wallet/auth-ui.js
+          node --test cloud-wallet/ledger.test.cjs
+      - name: Installa browser di prova
+        run: npm install --no-fund --no-audit --no-save playwright@1.56.1
+      - name: Testa portafoglio remoto simulato su iPhone e computer
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/bw-cloud-ledger.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node cloud-wallet/ledger.browser.cjs

@@ -762,7 +762,7 @@ function attachPredictionPickHandlers(root,home,away){
       <td>${x.round?`G${x.round}`:'—'}</td>
       <td>${x.date?new Date(x.date+'T12:00:00').toLocaleDateString('it-IT'):'—'}</td>
       <td><span class="wallet-type ${x.type}">${walletTypeLabel(x.type)}</span></td>
-      <td class="wallet-desc">${x.description||'—'}</td>
+      <td class="wallet-desc">${esc(x.description||'—')}</td>
       <td>${x.type==='bet'?`<span class="bet-status ${x.status}">${walletStatusLabel(x.status)}</span>`:'—'}</td>
       <td>${euro(x.amount)}</td><td>${x.type==='bet'&&x.status==='won'?euro(x.payout):'—'}</td>
       <td><button class="delete-move" data-id="${x.id}" aria-label="Elimina movimento" title="Elimina movimento">Elimina</button></td>

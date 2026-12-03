@@ -21,11 +21,12 @@
   <link rel="stylesheet" href="patch-v11.8.6.css?v=11.8.6.5">
   <link rel="stylesheet" href="cloud-wallet/auth-ui.css?v=20261203">
   <link rel="stylesheet" href="cloud-wallet/ledger.css?v=20261203.3">
-  <link rel="stylesheet" href="assets/betwallet-brand.css?v=20261203.brand1">
+  <link rel="stylesheet" href="assets/betwallet-brand.css?v=20261203.refresh1">
 </head>
 <body>
   <header class="site-header" aria-label="BetWallet">
     <div class="wrap header-spacer"><img class="betwallet-brand-logo" src="assets/betwallet-brand.webp?v=20261203.brand1" width="400" height="179" alt="BetWallet" decoding="async"></div>
+    <button id="bwRefreshData" class="bw-refresh-data" type="button" aria-label="Aggiorna dati, formazioni e applicazione">⟳ Aggiorna</button>
   </header>
   <nav class="main-nav" aria-label="Navigazione principale">
     <div class="wrap nav-inner">
@@ -268,5 +269,35 @@
   <script src="cloud-wallet/auth-ui.js?v=20261203.2"></script>
   <script src="cloud-wallet/ledger.js?v=20261203.2"></script>
   <script src="cloud-wallet/export-economic.js?v=20261203.1"></script>
+  <script>
+    /* Aggiorna da GitHub Pages anche in modalita Home Screen su iPhone.
+       Forza una nuova richiesta HTML senza cancellare i dati o il login. */
+    (() => {
+      const storageKey='betwallet.returnPageAfterRefresh';
+      const button=document.getElementById('bwRefreshData');
+      if(!button)return;
+      button.addEventListener('click',()=>{
+        if(navigator.onLine===false){alert('Serve una connessione internet per aggiornare i dati.');return;}
+        const active=document.querySelector('.main-nav .nav-btn.active[data-page]');
+        try{sessionStorage.setItem(storageKey,active?.dataset.page||'wallet');}catch(_){}
+        button.disabled=true;
+        button.textContent='⟳ Aggiornamento…';
+        const url=new URL(window.location.href);
+        url.searchParams.set('_bw_refresh',String(Date.now()));
+        window.location.replace(url.href);
+      });
+      const restorePage=()=>{
+        let page=null;
+        try{page=sessionStorage.getItem(storageKey);sessionStorage.removeItem(storageKey);}catch(_){}
+        if(!page)return;
+        const nav=[...document.querySelectorAll('.main-nav .nav-btn[data-page]')]
+          .find(x=>x.dataset.page===page);
+        if(nav)nav.click();
+      };
+      if(document.readyState==='loading')
+        document.addEventListener('DOMContentLoaded',restorePage,{once:true});
+      else restorePage();
+    })();
+  </script>
 </body>
 </html>

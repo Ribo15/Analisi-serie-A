@@ -1,0 +1,57 @@
+/* BetWallet cloud account • nessuna modifica alle carte e alle schedine esistenti */
+#bw-auth.bw-auth-card{
+  margin:0 0 16px;padding:0;overflow:hidden;border:1px solid #1e4676;
+  border-radius:17px;background:linear-gradient(115deg,#081322,#0a2445);
+  color:#f2f7ff;box-shadow:0 8px 26px rgba(8,26,54,.10)
+}
+#bw-auth .bw-auth-toggle{
+  display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;
+  color:inherit;background:transparent;border:0;text-align:left;cursor:pointer
+}
+#bw-auth .bw-auth-mark{
+  display:grid;place-items:center;flex:0 0 37px;height:37px;
+  border-radius:11px;background:#0752a2;font-size:19px
+}
+#bw-auth .bw-auth-title{flex:1;min-width:0}
+#bw-auth .bw-auth-title strong{display:block;font-size:13px;font-weight:850}
+#bw-auth .bw-auth-title small{display:block;margin-top:3px;color:#b8d2f0;font-size:10px}
+#bw-auth .bw-auth-state{
+  display:inline-flex;align-items:center;flex:0 0 auto;min-height:27px;
+  padding:5px 10px;border:1px solid #42648c;border-radius:20px;
+  color:#c7ddf6;font-weight:750;font-size:10px;white-space:nowrap
+}
+#bw-auth .bw-auth-state.is-signed{border-color:#3ea6a7;color:#9be2df}
+#bw-auth .bw-auth-caret{font-size:15px;color:#9fc4e9}
+#bw-auth #bw-auth-content{padding:0 18px 17px;border-top:1px solid rgba(148,185,225,.22)}
+#bw-auth #bw-auth-content[hidden],#bw-auth #bw-auth-form[hidden],
+#bw-auth #bw-auth-profile[hidden]{display:none!important}
+#bw-auth .bw-auth-hint{margin:13px 0 14px;color:#c3d6ee;font-size:11px;line-height:1.55}
+#bw-auth .bw-auth-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#bw-auth .bw-auth-fields label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;color:#c9dcf4}
+#bw-auth .bw-auth-fields input{
+  width:100%;min-height:43px;padding:10px 12px;border:1px solid #5b7ba2;
+  border-radius:10px;background:#fff;color:#0b1c34;font-size:16px
+}
+#bw-auth .bw-auth-fields input:focus{outline:2px solid #57acff;outline-offset:1px}
+#bw-auth .bw-auth-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+#bw-auth .bw-auth-button{
+  min-height:40px;padding:9px 16px;border:1px solid #2d7bd4;border-radius:10px;
+  background:#1079ee;color:#fff;font-size:12px;font-weight:850;cursor:pointer
+}
+#bw-auth .bw-auth-button.secondary{border-color:#5f8ebb;background:#133e70}
+#bw-auth .bw-auth-button:disabled{opacity:.55;cursor:wait}
+#bw-auth .bw-auth-signed{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+#bw-auth .bw-auth-email{font-weight:750;color:#fff;font-size:12px;overflow-wrap:anywhere}
+#bw-auth .bw-auth-feedback{min-height:15px;margin:12px 0 0;color:#a8c9ef;font-size:11px;line-height:1.5}
+#bw-auth .bw-auth-feedback[data-tone="error"]{color:#ffb5bb}
+#bw-auth .bw-auth-feedback[data-tone="success"]{color:#9fe8c5}
+#bw-auth .bw-auth-local{display:block;margin-top:9px;font-size:10px;color:#9cb7d6}
+@media(max-width:600px){
+  #bw-auth .bw-auth-toggle{padding:13px 12px;gap:9px}
+  #bw-auth .bw-auth-mark{flex-basis:32px;height:32px}
+  #bw-auth .bw-auth-state{font-size:9px;padding:5px 7px}
+  #bw-auth #bw-auth-content{padding:0 12px 14px}
+  #bw-auth .bw-auth-fields{grid-template-columns:1fr}
+  #bw-auth .bw-auth-actions{width:100%}
+  #bw-auth .bw-auth-actions .bw-auth-button{flex:1}
+}

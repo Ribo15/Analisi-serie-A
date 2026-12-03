@@ -1,0 +1,29 @@
+/* BetWallet 2026 identity • Inter blue spotlight • approved wordmark */
+.site-header{
+  padding:0!important;
+  background:#02040d!important;
+  border-bottom:1px solid #082554;
+  overflow:hidden;
+}
+.site-header .header-spacer{
+  min-height:200px;
+  max-width:1100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.site-header .betwallet-brand-logo{
+  display:block;
+  width:min(100%,760px);
+  height:200px;
+  object-fit:contain;
+  object-position:center;
+}
+@media (max-width:760px){
+  .site-header .header-spacer{min-height:145px}
+  .site-header .betwallet-brand-logo{width:100%;height:145px}
+}
+@media (max-width:430px){
+  .site-header .header-spacer{min-height:125px}
+  .site-header .betwallet-brand-logo{height:125px}
+}

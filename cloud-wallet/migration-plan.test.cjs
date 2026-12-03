@@ -24,7 +24,7 @@ test('Sola lettura: non modifica ne archivio Safari ne Excel',()=>{
 test('Identiche selezioni con ordine diverso NON creano una seconda giocata',()=>{
  const p=plan({localRows:[bet()],excelRows:excel});
  assert.equal(p.review[0].exactSelectionMatch,true);
- assert.deepEqual(p.review[0].excelCandidates,[26001312]);
+ assert.deepEqual(p.review[0].excelCandidates,['26001312']);
 });
 test('Stesso importo e giornata, ma selezioni differenti: verifica manuale',()=>{
  const other=bet({selections:[{home:'Torino',away:'Lazio',market:'2'}]});

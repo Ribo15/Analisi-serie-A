@@ -198,9 +198,12 @@ def parse_sheet(rows, revision):
             continue
         home = text(row.get(home_col))
         away = text(row.get(away_col))
-        if home.upper() == "GIOCATA" and away.upper() == "GIOCATA":
+        # The Excel footer uses merged/shifted labels in some revisions.
+        # Detect GIOCATA/VITTORIA by repeated footer markers, not by home/away cells.
+        markers = [text(v).upper() for v in row.values()]
+        if markers.count("GIOCATA") >= 2:
             current.setdefault(rnd, {})["stakes"] = row
-        elif home.upper() == "VITTORIA" and away.upper() == "VITTORIA":
+        elif markers.count("VITTORIA") >= 2:
             current.setdefault(rnd, {})["wins"] = row
         elif home and away:
             for slot, col in slots.items():

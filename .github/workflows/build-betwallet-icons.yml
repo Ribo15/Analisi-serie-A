@@ -44,5 +44,8 @@ jobs:
             echo "Icons already up to date"
           else
             git commit -m "Update BetWallet PNG icons to approved BW identity"
-            git push
+            # GitHub Pages and other publishing commits can advance main during rendering.
+            # Replay only the generated icon commit on the newest main; never force push.
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

@@ -1,0 +1,59 @@
+name: Audit login Supabase BetWallet
+on:
+  push:
+    branches:
+      - feature/betwallet-supabase-login-20261203
+    paths:
+      - index.html
+      - cloud-wallet/**
+      - .github/workflows/audit-betwallet-login.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout ramo test
+        uses: actions/checkout@v4
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Installa versioni fissate e crea SDK locale
+        run: |
+          npm install --prefix cloud-wallet/bundler --no-fund --no-audit
+          npm run build --prefix cloud-wallet/bundler
+          test -s cloud-wallet/vendor/supabase.2.117.2.js
+          node --check cloud-wallet/vendor/supabase.2.117.2.js
+          node --check cloud-wallet/auth-ui.js
+          node --check cloud-wallet/config.js
+      - name: Controlla schema HTML e protezione dello storico
+        run: node --test cloud-wallet/auth-ui.test.cjs
+      - name: Installa browser di verifica
+        run: npm install --no-fund --no-audit --no-save playwright@1.56.1
+      - name: Testa login iPhone e desktop senza email reali
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/bw-auth-audit.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node cloud-wallet/auth-ui.browser.cjs
+      - name: Conserva SDK e lockfile validati sul ramo test
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- cloud-wallet/bundler/package-lock.json cloud-wallet/vendor/supabase.2.117.2.js
+          if ! git diff --cached --quiet; then
+            git commit -m "build: SDK Supabase 2.117.2 fissato e testato [skip ci]"
+            git push origin HEAD:feature/betwallet-supabase-login-20261203
+          fi

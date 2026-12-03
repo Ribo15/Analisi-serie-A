@@ -11,7 +11,7 @@
   const note=document.querySelector('#page-wallet .wallet-local-note');
   const cashForm=document.getElementById('walletForm');
   const clear=document.getElementById('walletClear');
-  const version='cloud-ledger-20261203';
+  const version='cloud-ledger-20261203-delete1';
 
   const notify=()=>{
     window.dispatchEvent(new Event('ribo:wallet-changed'));
@@ -174,6 +174,31 @@
       return true;
     }finally{state.writing=false;}
   }
+  async function deleteBet(existing){
+    if(state.mode!=='ready')return fail('Archivio online non disponibile.');
+    if(state.writing)return fail('Un altro salvataggio è già in corso.');
+    if(!existing||existing.source!=='slip'||existing.type!=='bet'||!existing._cloudId)
+      return fail('Solo le schedine create da BetWallet possono essere eliminate.');
+    const current=state.rows.find(x=>x._cloudId===existing._cloudId);
+    if(!current||current.source!=='slip'||current.type!=='bet'||current._revision!==existing._revision)
+      return fail('La schedina è cambiata. Aggiorna la pagina prima di riprovare.');
+    state.writing=true;
+    try{
+      const {data,error}=await client.from('wallet_entries')
+        .delete()
+        .eq('id',current._cloudId)
+        .eq('user_id',state.userId)
+        .eq('source','app')
+        .eq('entry_type','bet')
+        .eq('revision',current._revision)
+        .select('id').maybeSingle();
+      if(error)throw error;
+      if(!data?.id)throw new Error('Schedina già modificata o eliminata su un altro dispositivo. Aggiorna la pagina.');
+      const loaded=await refresh();
+      if(!loaded)throw new Error('Schedina eliminata online, ma saldo non aggiornato. Ricarica la pagina prima di altre operazioni.');
+      return true;
+    }finally{state.writing=false;}
+  }
   async function persistRows(proposed){
     if(state.mode!=='ready')throw new Error('Archivio online non disponibile. Le schedine locali non saranno modificate.');
     if(!Array.isArray(proposed))throw new Error('Formato schedine non valido');
@@ -199,7 +224,7 @@
     get mode(){return state.mode;},
     get active(){return state.mode!=='local';},
     rows(){return state.rows.map(x=>({...x,selections:x.selections.map(s=>({...s}))}));},
-    refresh,createBet,persistRows
+    refresh,createBet,deleteBet,persistRows
   });
   window.BETWALLET_CLOUD_LEDGER=api;
   if(!client){

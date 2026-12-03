@@ -4,6 +4,7 @@
  */
 (()=>{
   'use strict';
+  function init(){
   const client=window.BETWALLET_SUPABASE_CLIENT;
   const state={mode:'local',userId:null,rows:[],pending:null,writing:false,sequence:0};
   const pill=document.querySelector('#page-wallet .wallet-local-pill');
@@ -216,4 +217,7 @@
   });
   setInterval(()=>{if(!document.hidden&&state.mode==='ready')void refresh();},60000);
   present();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();

@@ -198,7 +198,7 @@
   const api=Object.freeze({
     get mode(){return state.mode;},
     get active(){return state.mode!=='local';},
-    rows(){return state.rows.slice();},
+    rows(){return state.rows.map(x=>({...x,selections:x.selections.map(s=>({...s}))}));},
     refresh,createBet,persistRows
   });
   window.BETWALLET_CLOUD_LEDGER=api;

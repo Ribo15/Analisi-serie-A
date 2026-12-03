@@ -157,7 +157,7 @@
           <span class="bw-auth-caret" aria-hidden="true">⌄</span>
         </button>
         <div id="bw-auth-content" hidden>
-          <p class="bw-auth-hint">Accedi o crea un account per preparare il portafoglio online. <strong>Le schedine e il saldo attuali restano soltanto su questo browser</strong> finché non approviamo la sincronizzazione.</p>
+          <p class="bw-auth-hint">Accedi o crea un account per preparare il portafoglio online. <strong>Lo storico ufficiale Excel è già stato importato su Supabase</strong>. Con l’account collegato visualizzerai il portafoglio online su tutti i dispositivi. Le vecchie copie Safari rimangono intatte.</p>
           <form id="bw-auth-form" autocomplete="on">
             <div class="bw-auth-fields">
               <label>Email
@@ -177,7 +177,7 @@
             <button id="bw-auth-signout" class="bw-auth-button secondary" type="button">Disconnetti</button>
           </div>
           <p id="bw-auth-feedback" class="bw-auth-feedback" role="status" aria-live="polite"></p>
-          <span class="bw-auth-local">Il login non importa, elimina o modifica le schedine. Salva prima un backup dal pulsante già presente nella pagina.</span>
+          <span class="bw-auth-local">I dati Excel ufficiali sono protetti in sola lettura. Il backup della vecchia copia Safari rimane disponibile.</span>
         </div>
       </section>
       <section class="wallet-hero-grid">
@@ -254,15 +254,16 @@
   <script src="beta/wallet-excel-g13-lost.js?v=20261127"></script>
   <script src="beta/wallet-excel-g13-final.js?v=20261202"></script>
   <script src="prototypes/lineups/lineups-client.js?v=1"></script>
-  <script src="app.js?v=11.7.5"></script>
+  <script src="app.js?v=11.7.6"></script>
   <script src="patch-v11.8.js?v=11.8.8"></script>
   <script src="patch-v11.8.2.js?v=11.8.2.1"></script>
   <script src="beta/patch-v11.8.4.js?v=11.8.4.1"></script>
   <script src="beta/patch-v11.8.5.js?v=11.8.5.5"></script>
-  <script src="patch-v11.8.6.js?v=11.8.6.6"></script>
+  <script src="patch-v11.8.6.js?v=11.8.6.7"></script>
   <script src="cloud-wallet/export-backup.js?v=20261203"></script>
   <script src="cloud-wallet/config.js?v=20261203"></script>
   <script src="cloud-wallet/vendor/supabase.2.117.2.js?v=20261203"></script>
-  <script src="cloud-wallet/auth-ui.js?v=20261203"></script>
+  <script src="cloud-wallet/auth-ui.js?v=20261203.2"></script>
+  <script src="cloud-wallet/ledger.js?v=20261203.1"></script>
 </body>
 </html>

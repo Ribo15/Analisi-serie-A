@@ -1,0 +1,15 @@
+/* Quando BetWallet utilizza il portafoglio Supabase, impedisci cancellazioni locali
+   ambigue e rendi evidente che i dati provengono dal cloud. */
+body.betwallet-cloud-active #page-wallet #walletClear,
+body.betwallet-cloud-active #page-wallet .delete-move{display:none!important}
+body.betwallet-cloud-active #page-wallet .wallet-local-pill{
+ background:#e2f5ee!important;border-color:#95d8b8!important;
+ color:#136d4b!important;font-weight:850
+}
+body.betwallet-cloud-loading #page-wallet .wallet-local-pill{
+ background:#fff0d3!important;border-color:#e3c179!important;color:#684c0c!important
+}
+body.betwallet-cloud-loading #page-wallet .wallet-form-card,
+body.betwallet-cloud-loading #page-wallet .wallet-hero-grid{
+ opacity:.65
+}

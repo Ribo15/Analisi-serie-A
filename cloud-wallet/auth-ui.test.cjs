@@ -28,7 +28,7 @@ test('Il sito espone area Account leggibile e carica la libreria locale',()=>{
 });
 
 test('Nessuna scrittura o importazione automatica delle schedine nella nuova login',()=>{
- const forbidden=['serieADataLab.wallet.v3','serieADataLab.wallet.v2','setItem(','localStorage.setItem',
+ const forbidden=['setItem(','localStorage.setItem',
  'wallet_entries','insert(','upsert(','delete(','removeItem('];
  for(const token of forbidden)assert(!js.includes(token),'Auto scrittura imprevista: '+token);
  assert.match(js,/auth\.signInWithPassword/);

@@ -1,7 +1,8 @@
 /* Quando BetWallet utilizza il portafoglio Supabase, impedisci cancellazioni locali
    ambigue e rendi evidente che i dati provengono dal cloud. */
-body.betwallet-cloud-active #page-wallet #walletClear,
-body.betwallet-cloud-active #page-wallet .delete-move{display:none!important}
+body.betwallet-cloud-active #page-wallet #walletClear{display:none!important}
+/* L'eliminazione e' disponibile soltanto sulle schedine app: lo storico Excel
+   e' marcato Protetta nel rendering e bloccato dalle policy Supabase. */
 body.betwallet-cloud-active #page-wallet .wallet-local-pill{
  background:#e2f5ee!important;border-color:#95d8b8!important;
  color:#136d4b!important;font-weight:850

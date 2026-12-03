@@ -108,7 +108,7 @@
         if(res.error)throw res.error;
         if(res.data?.session?.user){
           showUser(res.data.session.user);
-          message('Account collegato. Le schedine presenti su questo dispositivo non sono ancora sincronizzate.','success');
+          message('Account collegato. Il portafoglio ufficiale è disponibile nel cloud.','success');
         }else if(kind==='signup'){
           password.value='';
           message('Account richiesto. Controlla la casella email (anche Spam), conferma il link e poi accedi con la password.','success');
@@ -134,14 +134,15 @@
       }catch(e){message(errorText(e),'error')}
       finally{setBusy(false)}
     });
+    window.BETWALLET_SUPABASE_CLIENT = client;
     client.auth.onAuthStateChange((_event,session)=>{
       showUser(session?.user||null);
-      // Nessuna sincronizzazione automatica del portafoglio a seguito dell'accesso.
+      // Il modulo ledger recupera i dati protetti da Supabase dopo l'accesso.
     });
     client.auth.getUser().then(({data,error})=>{
       if(!error&&data?.user){
         showUser(data.user);
-        message('Account collegato. Lo storico del browser resta locale finché non approviamo l’importazione.');
+        message('Account collegato. Sto verificando i dati del portafoglio online.');
       }else{
         showUser(null);
       }

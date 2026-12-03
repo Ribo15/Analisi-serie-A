@@ -36,7 +36,7 @@ function primeIdea(market,conf){
 function renderPrincipalBands(){const{home,away,p}=selection();if(!p)return;const grid=$('#predictionSingle .principal-grid');if(!grid)return;const cards=marketCards(p,home,away),key=cards.map(x=>`${x.family}:${x.band}:${x.n}:${x.prob}`).join('|');if(grid.dataset.officialBands===key&&$('.official-principal-card',grid).length===cards.length)return;grid.dataset.officialBands=key;grid.innerHTML=cards.map(principalCard).join('');$$('.official-principal-card',grid).forEach(el=>{const fire=()=>primeIdea(el.dataset.officialMarket,Number(el.dataset.officialConf));el.addEventListener('click',fire);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fire()}})});const title=grid.closest('.principal-preds')?.querySelector('.pred-block-title');if(title)title.textContent='Principali pronostici · fasce dove disponibili'}
 function normalizeAllPredictions(){const root=$('#predictionSingle');if(!root)return;const section=$('section.all-preds',root);if(!section)return;const title=$(':scope > .pred-block-title',section);if(title)title.textContent='Tutti i pronostici';if(section.dataset.officialDefaults!=='1'){$$('details.pred-section',section).forEach(d=>d.removeAttribute('open'));section.dataset.officialDefaults='1'}}
 function normalizeLineupProbabilities(root=document){$$('.combined-player',root).forEach(player=>{const marker=$('.combined-marker',player),pctEl=$('small',player);if(!marker||!pctEl)return;marker.textContent=pctEl.textContent.trim();marker.classList.add('has-prob');pctEl.remove()});$$('.pitch-player',root).forEach(player=>{const marker=$('.pitch-marker',player),pctEl=$('.pitch-prob',player);if(!marker||!pctEl)return;marker.textContent=pctEl.textContent.trim();marker.classList.add('has-prob');pctEl.remove()})}
-function walletRows(){return load(WALLET_KEY,[])}
+function walletRows(){const cloud=window.BETWALLET_CLOUD_LEDGER;return cloud?.active?cloud.rows():load(WALLET_KEY,[])}
 function walletStats(rows){const topups=rows.filter(x=>x.type==='topup').reduce((s,x)=>s+(+x.amount||0),0);const withdrawals=rows.filter(x=>x.type==='withdrawal').reduce((s,x)=>s+(+x.amount||0),0);const bets=rows.filter(x=>x.type==='bet');const staked=bets.reduce((s,x)=>s+(+x.amount||0),0);const won=bets.filter(x=>x.status==='won').reduce((s,x)=>s+(+x.payout||0),0);return{balance:topups-staked+won-withdrawals,bets}}
 function fixtureFor(sel){return(D.calendar||[]).find(f=>f.home===sel.home&&f.away===sel.away)||null}
 function fixtureDate(f){if(!f?.date)return null;const t=/^\d{1,2}:\d{2}$/.test(String(f.time||''))?String(f.time):'00:00',d=new Date(`${f.date}T${t}:00`);return Number.isNaN(+d)?null:d}
@@ -116,7 +116,49 @@ function currentSlip(){const ideas=load(IDEAS_KEY,[]),ids=load(SLIP_KEY,[]).map(
 function combinedOdds(slip){const o=slip.map(x=>+x.odds||0);return slip.length&&o.every(v=>v>=1)?o.reduce((a,b)=>a*b,1):null}
 function enhanceSlipPotential(){const box=$('.slip-play-box');if(!box)return;const stake=$('#slipStake',box),play=$('#playSlip',box);if(!stake||!play)return;let label=$('.official-slip-potential-label',box);if(!label){const old=$('.slip-potential',box);label=document.createElement('label');label.className='official-slip-potential-label';label.innerHTML='Vincita potenziale €<input id="slipPotentialInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Es. 35,00">';if(old)old.replaceWith(label);else play.before(label)}const input=$('#slipPotentialInput',box);if(!input)return;const slip=currentSlip(),combined=combinedOdds(slip);const auto=()=>{if(input.dataset.manual==='1')return;const v=Number(stake.value||0);input.value=v>0&&combined?(v*combined).toFixed(2):''};if(stake.dataset.potentialBound!=='1'){stake.dataset.potentialBound='1';stake.addEventListener('input',auto)}if(input.dataset.bound!=='1'){input.dataset.bound='1';input.addEventListener('input',()=>{input.dataset.manual='1'})}if(!input.value)auto();play.dataset.officialPlay='1'}
 function slipRound(slip){const rs=[...new Set(slip.map(x=>{const f=(D.calendar||[]).find(g=>g.home===x.home&&g.away===x.away);return f?+f.round:null}).filter(Boolean))];return rs.length===1?rs[0]:null}
-function playSlipOfficial(){const slip=currentSlip();if(!slip.length)return alert('La schedina è vuota.');const stake=Number($('#slipStake')?.value||0);if(!(stake>0))return alert('Inserisci l’importo da giocare.');const potential=Number($('#slipPotentialInput')?.value||0);if(!(potential>0))return alert('Inserisci la vincita potenziale della schedina.');const rows=walletRows(),stats=walletStats(rows);if(stake>stats.balance+1e-9)return alert(`Saldo SNAI insufficiente: ${euro(stats.balance)}.`);const combined=combinedOdds(slip),round=slipRound(slip);const msg=`Registrare questa schedina per ${euro(stake)}${combined?` a quota ${combined.toFixed(2).replace('.',',')}`:''}?\nVincita potenziale: ${euro(potential)}`;if(!confirm(msg))return;rows.push({id:Date.now(),round,date:new Date().toISOString().slice(0,10),type:'bet',description:`Schedina ${slip.length} selezioni`,amount:stake,status:'open',payout:0,source:'slip',combinedOdds:combined,potentialPayout:potential,selections:slip.map(x=>({id:x.id,home:x.home,away:x.away,market:x.market,odds:x.odds||null,band:null}))});save(WALLET_KEY,rows);save(SLIP_KEY,[]);$('.nav-btn[data-page="ideas"]')?.click();renderDashboard();alert('Schedina registrata. Saldo e vincita potenziale sono stati aggiornati.')}
+function playSlipOfficial(){
+ const slip=currentSlip();
+ if(!slip.length)return alert('La schedina è vuota.');
+ const stake=Number($('#slipStake')?.value||0);
+ if(!(stake>0))return alert('Inserisci l’importo da giocare.');
+ const potential=Number($('#slipPotentialInput')?.value||0);
+ if(!(potential>0))return alert('Inserisci la vincita potenziale della schedina.');
+ const cloud=window.BETWALLET_CLOUD_LEDGER;
+ if(cloud?.active&&cloud.mode!=='ready')
+   return alert('L’archivio Supabase non è ancora disponibile. Non registro nulla finché il saldo cloud non è pronto.');
+ const rows=walletRows(),stats=walletStats(rows);
+ if(stake>stats.balance+1e-9)return alert('Saldo disponibile insufficiente: '+euro(stats.balance)+'.');
+ const combined=combinedOdds(slip),round=slipRound(slip);
+ const message='Registrare questa schedina per '+euro(stake)
+   +(combined?' a quota '+combined.toFixed(2).replace('.',','):'')
+   +'?\nVincita potenziale: '+euro(potential);
+ if(!confirm(message))return;
+ const entry={
+  id:Date.now(),round,date:new Date().toISOString().slice(0,10),
+  type:'bet',description:'Schedina '+slip.length+' selezioni',
+  amount:stake,status:'open',payout:0,source:'slip',
+  combinedOdds:combined,potentialPayout:potential,
+  selections:slip.map(x=>({id:x.id,home:x.home,away:x.away,market:x.market,odds:x.odds||null,band:null}))
+ };
+ const afterSuccess=()=>{
+  save(SLIP_KEY,[]);
+  $('.nav-btn[data-page="ideas"]')?.click();
+  renderDashboard();
+  alert('Schedina registrata. Saldo e vincita potenziale aggiornati.');
+ };
+ if(cloud?.active){
+  // Non tocca il portafoglio Safari: soltanto la conferma remota consuma la schedina.
+  cloud.createBet(entry).then(afterSuccess).catch(err=>{
+   alert('Non sono riuscito a salvare la schedina su Supabase. Non è stata cancellata dalle puntate: '
+     +(err?.message||'riprova più tardi.'));
+  });
+  return;
+ }
+ // Accesso non effettuato: conserva il comportamento precedente in locale.
+ rows.push(entry);
+ save(WALLET_KEY,rows);
+ afterSuccess();
+}
 function refreshUi(){renderPrincipalBands();normalizeAllPredictions();normalizeLineupProbabilities();renderDashboard();enhanceSlipPotential();const snap=$('#snapshot');if(snap)snap.textContent=`Snapshot Excel • risultati fino alla giornata ${+D.lastRound||0} • pronostici giornata ${(D.predictionRounds||[])[0]||(+D.lastRound||0)+1}`}
 let timer=0;function schedule(ms=40){clearTimeout(timer);timer=setTimeout(refreshUi,ms)}
 function initObservers(){const pred=$('#predictionSingle');if(pred)new MutationObserver(m=>{if(m.some(x=>x.type==='childList'&&x.target===pred))schedule(0)}).observe(pred,{childList:true});const slip=$('#slipOverview');if(slip)new MutationObserver(()=>schedule(0)).observe(slip,{childList:true})}

@@ -662,6 +662,8 @@ function attachPredictionPickHandlers(root,home,away){
     ];
   }
   function loadWallet(){
+    const cloud=window.BETWALLET_CLOUD_LEDGER;
+    if(cloud?.active)return cloud.rows();
     try {
       const raw=localStorage.getItem(WALLET_KEY);
       if(raw!==null) return JSON.parse(raw || '[]');
@@ -678,7 +680,18 @@ function attachPredictionPickHandlers(root,home,away){
       return seed;
     } catch(e){ return []; }
   }
-  function saveWallet(rows){ localStorage.setItem(WALLET_KEY,JSON.stringify(rows)); window.dispatchEvent(new Event('ribo:wallet-changed')); }
+  function saveWallet(rows){
+    const cloud=window.BETWALLET_CLOUD_LEDGER;
+    if(cloud?.active){
+      return cloud.persistRows(rows).catch(e=>{
+        alert('Salvataggio cloud non riuscito: '+(e.message||'Riprova. I dati locali sono intatti.'));
+        return false;
+      });
+    }
+    localStorage.setItem(WALLET_KEY,JSON.stringify(rows));
+    window.dispatchEvent(new Event('ribo:wallet-changed'));
+    return true;
+  }
   function walletStatusLabel(v){ return v==='won'?'Vinta':v==='lost'?'Persa':v==='open'?'Aperta':'—'; }
   function walletTypeLabel(v){ return v==='topup'?'Ricarica':v==='withdrawal'?'Ritiro':'Schedina'; }
 
@@ -749,12 +762,16 @@ function attachPredictionPickHandlers(root,home,away){
       <td>${x.round?`G${x.round}`:'—'}</td>
       <td>${x.date?new Date(x.date+'T12:00:00').toLocaleDateString('it-IT'):'—'}</td>
       <td><span class="wallet-type ${x.type}">${walletTypeLabel(x.type)}</span></td>
-      <td class="wallet-desc">${x.description||'—'}</td>
+      <td class="wallet-desc">${esc(x.description||'—')}</td>
       <td>${x.type==='bet'?`<span class="bet-status ${x.status}">${walletStatusLabel(x.status)}</span>`:'—'}</td>
       <td>${euro(x.amount)}</td><td>${x.type==='bet'&&x.status==='won'?euro(x.payout):'—'}</td>
       <td><button class="delete-move" data-id="${x.id}" aria-label="Elimina movimento" title="Elimina movimento">Elimina</button></td>
     </tr>`).join('');
     $$('.delete-move').forEach(b=>b.addEventListener('click',()=>{
+      if(window.BETWALLET_CLOUD_LEDGER?.active){
+        alert('Per proteggere lo storico online, l’eliminazione dei movimenti non è disponibile in questa fase.');
+        return;
+      }
       const id=Number(b.dataset.id);const item=loadWallet().find(x=>Number(x.id)===id);if(!item||!confirm('Eliminare '+walletTypeLabel(item.type)+' da '+euro(item.amount)+'? Il movimento verrà rimosso solo da questo browser.'))return;saveWallet(loadWallet().filter(x=>Number(x.id)!==id));renderWallet();renderPlayedSlips();
     }));
     renderPlayedSlips();
@@ -786,7 +803,7 @@ function attachPredictionPickHandlers(root,home,away){
   $('#walletRound').value=Math.max(...Object.values(D.meta||{}).map(x=>+x.played||0),1);
   $('#walletType').addEventListener('change',syncWalletFields);
   $('#walletStatus').addEventListener('change',()=>{ $('#walletPayoutWrap').hidden=$('#walletType').value!=='bet'||$('#walletStatus').value!=='won'; });
-  $('#walletForm').addEventListener('submit',e=>{
+  $('#walletForm').addEventListener('submit',async e=>{
     e.preventDefault();
     const type=$('#walletType').value, amount=Number($('#walletAmount').value||0);
     if(amount<=0) return;
@@ -795,15 +812,21 @@ function attachPredictionPickHandlers(root,home,away){
     const round=Number($('#walletRound').value||0)||null;
     const rows=loadWallet();
     rows.push({id:Date.now(),round,date:$('#walletDate').value,type,description:$('#walletDescription').value.trim(),amount,status,payout});
-    saveWallet(rows);
+    const saved=await saveWallet(rows);
+    if(!saved)return;
     const keepRound=$('#walletRound').value;
     e.target.reset(); $('#walletDate').value=new Date().toISOString().slice(0,10); $('#walletRound').value=keepRound; syncWalletFields(); $('#walletPayoutWrap').hidden=true; renderWallet();
   });
   $('#walletClear').addEventListener('click',()=>{
+    if(window.BETWALLET_CLOUD_LEDGER?.active){
+      alert('L’archivio cloud non può essere azzerato dal browser.');
+      return;
+    }
     if(confirm('Vuoi cancellare tutti i movimenti salvati in questa bozza?')){ saveWallet([]); renderWallet(); }
   });
   syncWalletFields(); $('#walletPayoutWrap').hidden=true;
 
+  window.addEventListener('betwallet:ledger-changed',()=>renderWallet());
   window.addEventListener('ribo:lineups-updated',renderCalendar);
   renderMatch();
   renderPredictions();

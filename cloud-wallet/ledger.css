@@ -14,3 +14,9 @@ body.betwallet-cloud-loading #page-wallet .wallet-form-card,
 body.betwallet-cloud-loading #page-wallet .wallet-hero-grid{
  opacity:.65
 }
+
+/* Esportazione economica del portafoglio remoto */
+#page-wallet .wallet-cloud-export-tools{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 0}
+#page-wallet .wallet-cloud-export-tools button{font-size:12px;padding:10px 14px}
+#page-wallet .wallet-cloud-export-tools small{font-size:10px;line-height:1.45;color:#63768d;max-width:330px}
+#page-wallet .wallet-cloud-export-tools button:disabled{opacity:.55;cursor:wait}

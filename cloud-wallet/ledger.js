@@ -211,9 +211,9 @@
   });
   client.auth.getSession().then(({data})=>attachUser(data?.session?.user))
     .catch(()=>{state.mode='error';present();notify();});
-  window.addEventListener('focus',()=>{if(state.mode==='ready')void refresh();});
+  window.addEventListener('focus',()=>{if(state.userId&&state.mode!=='loading')void refresh();});
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&state.mode==='ready')void refresh();
+    if(!document.hidden&&state.userId&&state.mode!=='loading')void refresh();
   });
   setInterval(()=>{if(!document.hidden&&state.mode==='ready')void refresh();},60000);
   present();

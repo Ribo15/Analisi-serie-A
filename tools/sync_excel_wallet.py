@@ -256,7 +256,7 @@ def sync(entries, rev, apply):
     key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
     hdr = {"apikey": key, "Authorization": "Bearer " + key}
     from urllib.parse import urlencode
-    old = request(ROOT + "?" + urlencode({"select": "user_id,source_key,source,match_round,entry_type,amount,status,payout,selections,description",
+    old = request(ROOT + "?" + urlencode({"select": "user_id,source_key,source,match_round,entry_type,amount,status,payout,selections,description,metadata",
                                            "source": "eq.excel", "limit": 1000}), headers=hdr)
     users = set(r["user_id"] for r in old)
     if len(users) != 1:
@@ -268,6 +268,17 @@ def sync(entries, rev, apply):
     missing = set(by_key) - set(entries)
     if missing:
         raise ValueError("Excel appears incomplete: %s previously imported keys missing. NO WRITES." % len(missing))
+    # If the workbook has the same revision as the imported snapshot, monetary
+    # values must match exactly. A mismatch indicates a parser/mapping error.
+    # Fail before any write, even if --apply was requested.
+    for sk in set(by_key) & set(entries):
+        old_row = by_key[sk]
+        if (old_row.get("metadata") or {}).get("rev") == rev:
+            e = entries[sk]
+            if (Decimal(str(old_row["amount"])) != Decimal(e["amount"]) or
+                Decimal(str(old_row["payout"])) != Decimal(e["payout"]) or
+                old_row["status"] != e["status"] or old_row["entry_type"] != e["entry_type"]):
+                raise ValueError("Same Dropbox revision disagrees with imported financial data. NO WRITES.")
     new_keys = set(entries) - set(by_key)
     if len(new_keys) > 20:
         raise ValueError("Unexpected spike of %s new records; review before applying" % len(new_keys))

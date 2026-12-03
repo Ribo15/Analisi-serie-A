@@ -11,13 +11,13 @@
   "theme_color": "#08111f",
   "icons": [
     {
-      "src": "assets/betwallet-192.png?v=20261203.brand1",
+      "src": "assets/betwallet-192.png?v=20261203.brand2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/betwallet-512.png?v=20261203.brand1",
+      "src": "assets/betwallet-512.png?v=20261203.brand2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

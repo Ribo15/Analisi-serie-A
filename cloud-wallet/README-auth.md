@@ -1,44 +1,58 @@
-# BetWallet — accesso all'archivio Supabase (fase 1)
+# BetWallet — portafoglio Supabase e login
 
-**Stato:** login email/password preparato e testato; **nessuna** sincronizzazione delle schedine attiva.
+Aggiornato il 3 dicembre 2026.
 
-## Impostazione necessaria nella dashboard Supabase
+## Stato operativo
 
-Aprire:
+- Account BetWallet via Supabase Auth (email e password), separato dall'account amministrativo Supabase.
+- Archivio in `public.wallet_entries` con RLS attiva per ogni utente.
+- Importazione una tantum dei dati ufficiali del foglio `SCHEDINE` di
+  `/Prono/PronosticiRibo15.xlsx`, revisione Dropbox
+  `01661a859a1b9de000000033d9dffd1` (2 dicembre 2026).
+- 26 movimenti: 21 schedine, 5 ricariche; totale giocato €246,00,
+  vincite €269,48, ricariche €120,00, saldo €143,48.
+- In stato **connesso** la pagina Wallet e la schermata Le mie schedine
+  leggono lo storico da Supabase; nuove giocate e modifiche di esito delle
+  giocate **create sull'app** vengono salvate in Supabase.
+- Le giocate Excel sono protette da modifiche e cancellazioni attraverso RLS.
+- Per sicurezza è disabilitato l'azzeramento e l'eliminazione dal browser in
+  modalità cloud. Non esiste sincronizzazione automatica inversa verso Excel.
+- Quando non si accede, il vecchio funzionamento locale resta disponibile.
+  Le eventuali nuove giocate locali NON vengono importate in automatico al login.
 
-https://supabase.com/dashboard/project/esconlbopmnwsorenrkd/auth/url-configuration
+## Sicurezza e caveat
 
-In **Authentication → URL Configuration**:
+- Solo `sb_publishable_...` è pubblicato nel client; niente chiavi secret/service_role.
+- La sessione Auth usa la chiave separata `betwallet.auth.v1`.
+- Il vecchio `serieADataLab.wallet.v3` non viene cancellato o sovrascritto
+  dalle operazioni cloud. **Esporta backup locale** comprende solo quello,
+  non i record memorizzati su Supabase.
+- Lo stato remoto viene riletto al login, tornando nell'app e periodicamente
+  durante l'utilizzo. In caso di errore di rete i salvataggi cloud vengono
+  bloccati, non reindirizzati silenziosamente al browser.
+- La password e le sessioni non sono inserite in GitHub.
+- La data di puntata non era registrata nelle righe delle schedine storiche;
+  non si deduce dalla data della partita.
+- L'Excel aggiornato in futuro NON aggiorna automaticamente Supabase:
+  occorre una successiva sincronizzazione controllata dei record ufficiali.
 
-- **Site URL:** `https://ribo15.github.io/Analisi-serie-A/`
-- **Redirect URLs:** aggiungere esattamente `https://ribo15.github.io/Analisi-serie-A/`
+## Configurazione Auth
 
-Queste impostazioni sono necessarie per riportare sul sito BetWallet dopo la conferma email. Non creare redirect con caratteri jolly in produzione.
+[Configurazione URL Supabase](https://supabase.com/dashboard/project/esconlbopmnwsorenrkd/auth/url-configuration)
 
-## Primo accesso
+Site URL e Redirect URLs:
+`https://ribo15.github.io/Analisi-serie-A/`
 
-1. Aprire BetWallet → **Andamento scommesse → Il mio account BetWallet**.
-2. Cliccare **Crea account** con la mail del proprietario del progetto Supabase e una password lunga almeno 12 caratteri.
-3. Aprire l'email di conferma; confermare il link; tornare sull'app e selezionare **Accedi**.
-4. Safari normale, Safari privato, PWA e computer conservano sessioni distinte, ma la stessa email/password darà accesso allo stesso account Supabase.
+Accesso da BetWallet → Andamento scommesse → Il mio account BetWallet.
 
-**Attenzione:** l'account per entrare nella dashboard di Supabase non crea automaticamente un account applicativo in `auth.users`. Il primo accesso richiede registrazione separata in BetWallet.
+## Test
 
-## Restrizioni attuali
+Audit ramo `feature/betwallet-cloud-ledger-20261203`, con test statici e
+browser simulati iPhone e desktop: lettura, nuova giocata, modifica esito,
+Puntate → Gioca, divieto di modifica Excel e nessuna sovrascrittura localStorage.
+I test con backend simulato non sostituiscono la verifica manuale del login
+e della lettura della tabella con una sessione reale.
 
-- Il servizio SMTP integrato nei progetti Supabase gratuiti del 2026 può inviare email soltanto agli indirizzi dei membri del team, con circa **2 email/ora**. Prima di aprire la registrazione a terzi serve un servizio SMTP dedicato.
-- La registrazione e la password non vengono conservate nel codice GitHub.
-- GitHub contiene **soltanto** la chiave API pubblicabile `sb_publishable_...`, mai chiavi secret/service_role.
-- La libreria `@supabase/supabase-js` è installata con versione bloccata 2.117.2, generata da `cloud-wallet/bundler/` e servita localmente, senza CDN.
-- Le sessioni vengono conservate dal client in `betwallet.auth.v1`, separata da `serieADataLab.wallet.v3`.
-- **Accesso riuscito non significa sincronizzazione avvenuta:** nessuna schedina locale viene copiata, cancellata o aggiornata nell'archivio Supabase.
-
-## Prossimo passaggio
-
-Prima dell'importazione: esportare backup Safari normale e privato, confrontarli con l'Excel e individuare duplicati tramite `cloud-wallet/migration-plan.js` (ramo di prova dedicato). Soltanto dopo scegliere in modo esplicito quali giocate importare.
-
-Riferimenti:
-
-- https://supabase.com/docs/guides/auth/redirect-urls
-- https://supabase.com/docs/guides/auth/auth-smtp
-- https://supabase.com/docs/guides/auth/auth-email-password
+Documentazione Supabase:
+- https://supabase.com/docs/guides/database/postgres/row-level-security
+- https://supabase.com/docs/guides/getting-started/api-keys

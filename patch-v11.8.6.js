@@ -116,7 +116,13 @@ function currentSlip(){const ideas=load(IDEAS_KEY,[]),ids=load(SLIP_KEY,[]).map(
 function combinedOdds(slip){const o=slip.map(x=>+x.odds||0);return slip.length&&o.every(v=>v>=1)?o.reduce((a,b)=>a*b,1):null}
 function enhanceSlipPotential(){const box=$('.slip-play-box');if(!box)return;const stake=$('#slipStake',box),play=$('#playSlip',box);if(!stake||!play)return;let label=$('.official-slip-potential-label',box);if(!label){const old=$('.slip-potential',box);label=document.createElement('label');label.className='official-slip-potential-label';label.innerHTML='Vincita potenziale €<input id="slipPotentialInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Es. 35,00">';if(old)old.replaceWith(label);else play.before(label)}const input=$('#slipPotentialInput',box);if(!input)return;const slip=currentSlip(),combined=combinedOdds(slip);const auto=()=>{if(input.dataset.manual==='1')return;const v=Number(stake.value||0);input.value=v>0&&combined?(v*combined).toFixed(2):''};if(stake.dataset.potentialBound!=='1'){stake.dataset.potentialBound='1';stake.addEventListener('input',auto)}if(input.dataset.bound!=='1'){input.dataset.bound='1';input.addEventListener('input',()=>{input.dataset.manual='1'})}if(!input.value)auto();play.dataset.officialPlay='1'}
 function slipRound(slip){const rs=[...new Set(slip.map(x=>{const f=(D.calendar||[]).find(g=>g.home===x.home&&g.away===x.away);return f?+f.round:null}).filter(Boolean))];return rs.length===1?rs[0]:null}
+let cloudPlayInFlight=false;
+function localCalendarDate(d=new Date()){
+ const n=x=>String(x).padStart(2,'0');
+ return `${d.getFullYear()}-${n(d.getMonth()+1)}-${n(d.getDate())}`;
+}
 function playSlipOfficial(){
+ if(cloudPlayInFlight)return;
  const slip=currentSlip();
  if(!slip.length)return alert('La schedina è vuota.');
  const stake=Number($('#slipStake')?.value||0);
@@ -134,7 +140,7 @@ function playSlipOfficial(){
    +'?\nVincita potenziale: '+euro(potential);
  if(!confirm(message))return;
  const entry={
-  id:Date.now(),round,date:new Date().toISOString().slice(0,10),
+  id:Date.now(),round,date:localCalendarDate(),
   type:'bet',description:'Schedina '+slip.length+' selezioni',
   amount:stake,status:'open',payout:0,source:'slip',
   combinedOdds:combined,potentialPayout:potential,
@@ -148,10 +154,11 @@ function playSlipOfficial(){
  };
  if(cloud?.active){
   // Non tocca il portafoglio Safari: soltanto la conferma remota consuma la schedina.
+  cloudPlayInFlight=true;
   cloud.createBet(entry).then(afterSuccess).catch(err=>{
-   alert('Non sono riuscito a salvare la schedina su Supabase. Non è stata cancellata dalle puntate: '
-     +(err?.message||'riprova più tardi.'));
-  });
+   alert('Non sono riuscito a completare il salvataggio su Supabase. La schedina è rimasta nelle puntate: '
+     +(err?.message||'controlla l’archivio online prima di riprovare.'));
+  }).finally(()=>{cloudPlayInFlight=false;});
   return;
  }
  // Accesso non effettuato: conserva il comportamento precedente in locale.

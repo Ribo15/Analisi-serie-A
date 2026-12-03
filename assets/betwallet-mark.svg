@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">BetWallet</title>
+<defs>
+ <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#02030b"/><stop offset="1" stop-color="#03102a"/></linearGradient>
+ <radialGradient id="spot" cx="1" cy="0" r="1.25"><stop stop-color="#138eff" stop-opacity=".85"/><stop offset=".25" stop-color="#0654c9" stop-opacity=".43"/><stop offset="1" stop-color="#070d24" stop-opacity="0"/></radialGradient>
+ <linearGradient id="letter" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#12bfff"/><stop offset=".28" stop-color="#027ffc"/><stop offset=".7" stop-color="#014fd4"/><stop offset="1" stop-color="#002f94"/></linearGradient>
+ <linearGradient id="gold" x1="0" x2=".6" y1="0" y2="1"><stop stop-color="#fff5a2"/><stop offset=".38" stop-color="#f8c64b"/><stop offset="1" stop-color="#b97517"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="96" fill="url(#background)"/>
+<path d="M512 0 215 270 490 245Z" fill="#087be9" opacity=".14"/>
+<rect width="512" height="512" rx="96" fill="url(#spot)"/>
+<text x="104" y="397" font-size="353" font-family="DejaVu Sans,Arial,sans-serif" font-weight="900" font-style="italic" fill="#001027" stroke="#001027" stroke-width="12">B</text>
+<text x="98" y="389" font-size="353" font-family="DejaVu Sans,Arial,sans-serif" font-weight="900" font-style="italic" fill="url(#letter)" stroke="#4ed8ff" stroke-width="2.6" paint-order="stroke">B</text>
+<g fill="url(#gold)" stroke="#fff1b1" stroke-width="1.4">
+ <path d="M186 86 198 116 230 117 205 138 213 169 186 151 159 169 167 138 142 117 174 116Z"/>
+ <path d="M272 86 284 116 316 117 291 138 299 169 272 151 245 169 253 138 228 117 260 116Z"/>
+</g>
+<path d="M54 419Q245 380 455 424" stroke="#0379ec" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/>
+<path d="M64 421Q245 391 442 425" stroke="#52d9ff" stroke-width="2" fill="none" opacity=".85"/>
+</svg>

@@ -32,6 +32,7 @@ jobs:
       DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
       DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      BETWALLET_SYNC_ENABLED: ${{ vars.BETWALLET_SYNC_ENABLED }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,7 +47,10 @@ jobs:
             echo "BetWallet Excel sync not enabled yet. Set the 4 required GitHub Actions secrets."
             exit 0
           fi
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "${{ inputs.apply }}" == "true" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$BETWALLET_SYNC_ENABLED" != "true" ]]; then
+            echo "Scheduled sync remains in preview until BETWALLET_SYNC_ENABLED=true is configured."
+            python tools/sync_excel_wallet.py
+          elif [[ "$GITHUB_EVENT_NAME" == "schedule" || "${{ inputs.apply }}" == "true" ]]; then
             python tools/sync_excel_wallet.py --apply
           else
             python tools/sync_excel_wallet.py

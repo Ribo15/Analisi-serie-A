@@ -1,0 +1,75 @@
+name: Audit icona e nome BetWallet
+on:
+  push:
+    branches:
+      - feature/betwallet-brand-icon-20261203
+    paths:
+      - assets/betwallet-source-128.png
+      - index.html
+      - manifest.webmanifest
+      - prototypes/audits/test-betwallet-brand.cjs
+      - prototypes/audits/test-betwallet-brand-browser.cjs
+      - .github/workflows/audit-betwallet-brand.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout ramo di prova
+        uses: actions/checkout@v4
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Genera tre icone PNG dall'immagine approvata
+        run: |
+          python -m pip install 'Pillow>=11,<13'
+          python - <<'PY'
+          from PIL import Image
+          import subprocess
+          from pathlib import Path
+          source=Path('assets/betwallet-source-128.png')
+          expected='7ffdf76cb4dc6e54d8b6216349fc9566ea814b33'
+          actual=subprocess.check_output(['git','hash-object',str(source)],text=True).strip()
+          assert actual==expected,(actual,expected)
+          image=Image.open(source).convert('RGB')
+          assert image.size==(128,128)
+          for size in (180,192,512):
+              target=Path(f'assets/betwallet-{size}.png')
+              image.resize((size,size),Image.Resampling.LANCZOS).save(target,format='PNG',optimize=True)
+              check=Image.open(target)
+              check.verify()
+              assert Image.open(target).size==(size,size)
+          print('ICON GENERATION OK: verified 128 source and generated 180/192/512 PNG')
+          PY
+      - name: Testa manifest e integrità del sito
+        run: node --test prototypes/audits/test-betwallet-brand.cjs
+      - name: Installa browser
+        run: npm install --no-fund --no-audit --no-save playwright@1.56.1
+      - name: Testa Safari mobile simulato e desktop
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/betwallet-brand-test.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node prototypes/audits/test-betwallet-brand-browser.cjs
+      - name: Salva icone validate nel ramo di prova
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/betwallet-180.png assets/betwallet-192.png assets/betwallet-512.png
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: icone BetWallet validate per iPhone e PWA [skip ci]"
+            git push origin HEAD:feature/betwallet-brand-icon-20261203
+          fi

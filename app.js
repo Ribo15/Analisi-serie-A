@@ -771,7 +771,7 @@ function attachPredictionPickHandlers(root,home,away){
             : '<span title="Storico Excel protetto">Protetta</span>')
         : `<button class="delete-move" data-id="${x.id}" aria-label="Elimina movimento" title="Elimina movimento">Elimina</button>`}</td>
     </tr>`).join('');
-    $('.delete-move').forEach(b=>b.addEventListener('click',async()=>{
+    document.querySelectorAll('.delete-move').forEach(b=>b.addEventListener('click',async()=>{
       if(b.disabled)return;
       const cloud=window.BETWALLET_CLOUD_LEDGER;
       const id=Number(b.dataset.id);

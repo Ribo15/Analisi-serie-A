@@ -1,0 +1,44 @@
+name: Audit archivio schedine Fase 1 (prova)
+on:
+  push:
+    branches:
+      - feature/wallet-cloud-phase1-prototype
+    paths:
+      - cloud-wallet/**
+      - index.html
+      - .github/workflows/audit-wallet-cloud-phase1.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout ramo di prova
+        uses: actions/checkout@v4
+      - name: Configura Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica sintassi e migrazione conservativa
+        run: |
+          node --check cloud-wallet/migration-plan.js
+          node --check cloud-wallet/export-backup.js
+          node --test cloud-wallet/migration-plan.test.cjs cloud-wallet/export-backup.test.cjs
+      - name: Installa browser di verifica
+        run: npm install --no-fund --no-audit --no-save playwright@1.56.1
+      - name: Verifica esportazione su iPhone e desktop
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v google-chrome)"
+          elif command -v chromium >/dev/null 2>&1; then
+            export CHROME_BIN="$(command -v chromium)"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/wallet-export.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID || true' EXIT
+          node cloud-wallet/export-backup.browser.cjs

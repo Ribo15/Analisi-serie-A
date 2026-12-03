@@ -1,0 +1,61 @@
+name: Backup giornaliero BetWallet (cifrato)
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: betwallet-daily-economics-backup
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      BETWALLET_BACKUP_PASSWORD: ${{ secrets.BETWALLET_BACKUP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate backup script
+        run: python -m py_compile tools/backup_economic.py
+      - name: Validate credentials without exposing them
+        shell: bash
+        run: |
+          if [[ -z "$SUPABASE_SERVICE_ROLE_KEY" || -z "$BETWALLET_BACKUP_PASSWORD" ]]; then
+            echo "::warning::Backup not active: configure SUPABASE_SERVICE_ROLE_KEY and BETWALLET_BACKUP_PASSWORD as Actions secrets."
+            exit 1
+          fi
+          if [[ "${#BETWALLET_BACKUP_PASSWORD}" -lt 20 ]]; then
+            echo "::error::Backup password must have at least 20 characters."
+            exit 1
+          fi
+      - name: Export financial movements and encrypt immediately
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/betwallet-backup"
+          plaintext="$RUNNER_TEMP/betwallet-backup/financial.json"
+          encrypted="$RUNNER_TEMP/betwallet-backup/betwallet-financial.enc"
+          trap 'rm -f "$plaintext"' EXIT
+          python tools/backup_economic.py "$plaintext"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt             -in "$plaintext" -out "$encrypted"             -pass env:BETWALLET_BACKUP_PASSWORD
+          test -s "$encrypted"
+          rm -f "$plaintext"
+          echo "Encrypted backup ready. No plain financial data uploaded."
+      - name: Save encrypted backup for 30 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: betwallet-financial-${{ github.run_id }}
+          path: ${{ runner.temp }}/betwallet-backup/betwallet-financial.enc
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0

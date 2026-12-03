@@ -765,14 +765,33 @@ function attachPredictionPickHandlers(root,home,away){
       <td class="wallet-desc">${esc(x.description||'—')}</td>
       <td>${x.type==='bet'?`<span class="bet-status ${x.status}">${walletStatusLabel(x.status)}</span>`:'—'}</td>
       <td>${euro(x.amount)}</td><td>${x.type==='bet'&&x.status==='won'?euro(x.payout):'—'}</td>
-      <td><button class="delete-move" data-id="${x.id}" aria-label="Elimina movimento" title="Elimina movimento">Elimina</button></td>
+      <td>${window.BETWALLET_CLOUD_LEDGER?.active
+        ? (x.source==='slip'&&x.type==='bet'
+            ? `<button class="delete-move" data-id="${x.id}" aria-label="Elimina schedina" title="Elimina schedina">Elimina</button>`
+            : '<span title="Storico Excel protetto">Protetta</span>')
+        : `<button class="delete-move" data-id="${x.id}" aria-label="Elimina movimento" title="Elimina movimento">Elimina</button>`}</td>
     </tr>`).join('');
-    $$('.delete-move').forEach(b=>b.addEventListener('click',()=>{
-      if(window.BETWALLET_CLOUD_LEDGER?.active){
-        alert('Per proteggere lo storico online, l’eliminazione dei movimenti non è disponibile in questa fase.');
+    $('.delete-move').forEach(b=>b.addEventListener('click',async()=>{
+      if(b.disabled)return;
+      const cloud=window.BETWALLET_CLOUD_LEDGER;
+      const id=Number(b.dataset.id);
+      const item=loadWallet().find(x=>Number(x.id)===id);
+      if(!item)return;
+      if(cloud?.active){
+        if(cloud.mode!=='ready'){alert('Attendi il caricamento del portafoglio online.');return;}
+        if(item.source!=='slip'||item.type!=='bet'){alert('Lo storico Excel non può essere eliminato.');return;}
+        if(!confirm('Eliminare definitivamente questa schedina da '+euro(item.amount)+' dall’archivio online? Sarà rimossa da tutti i dispositivi e il saldo verrà ricalcolato.'))return;
+        b.disabled=true;
+        try{
+          await cloud.deleteBet(item);
+          renderWallet();
+        }catch(e){
+          alert('Eliminazione non completata: '+(e?.message||'Verifica la connessione e riprova.'));
+        }finally{b.disabled=false;}
         return;
       }
-      const id=Number(b.dataset.id);const item=loadWallet().find(x=>Number(x.id)===id);if(!item||!confirm('Eliminare '+walletTypeLabel(item.type)+' da '+euro(item.amount)+'? Il movimento verrà rimosso solo da questo browser.'))return;saveWallet(loadWallet().filter(x=>Number(x.id)!==id));renderWallet();renderPlayedSlips();
+      if(!confirm('Eliminare '+walletTypeLabel(item.type)+' da '+euro(item.amount)+'? Il movimento verrà rimosso solo da questo browser.'))return;
+      saveWallet(loadWallet().filter(x=>Number(x.id)!==id));renderWallet();renderPlayedSlips();
     }));
     renderPlayedSlips();
   }

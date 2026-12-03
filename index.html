@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="beta/patch-v11.8.4.css?v=11.8.4.1">
   <link rel="stylesheet" href="beta/patch-v11.8.5.css?v=11.8.5.4">
   <link rel="stylesheet" href="patch-v11.8.6.css?v=11.8.6.5">
+  <link rel="stylesheet" href="cloud-wallet/auth-ui.css?v=20261203">
 </head>
 <body>
   <header class="site-header" aria-hidden="true">
@@ -148,6 +149,37 @@
         </div>
         <div class="wallet-local-pill">Salvataggio locale</div>
       </section>
+      <section id="bw-auth" class="bw-auth-card card" aria-label="Account BetWallet">
+        <button id="bw-auth-toggle" class="bw-auth-toggle" type="button" aria-expanded="false" aria-controls="bw-auth-content">
+          <span class="bw-auth-mark" aria-hidden="true">☁</span>
+          <span class="bw-auth-title"><strong>Il mio account BetWallet</strong><small>Accesso personale tramite Supabase</small></span>
+          <span id="bw-auth-state" class="bw-auth-state">Non collegato</span>
+          <span class="bw-auth-caret" aria-hidden="true">⌄</span>
+        </button>
+        <div id="bw-auth-content" hidden>
+          <p class="bw-auth-hint">Accedi o crea un account per preparare il portafoglio online. <strong>Le schedine e il saldo attuali restano soltanto su questo browser</strong> finché non approviamo la sincronizzazione.</p>
+          <form id="bw-auth-form" autocomplete="on">
+            <div class="bw-auth-fields">
+              <label>Email
+                <input id="bw-auth-input-email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="La tua email" required>
+              </label>
+              <label>Password
+                <input id="bw-auth-input-password" type="password" autocomplete="current-password" placeholder="Almeno 12 caratteri per registrarti" required>
+              </label>
+            </div>
+            <div class="bw-auth-actions">
+              <button id="bw-auth-login" class="bw-auth-button" type="submit">Accedi</button>
+              <button id="bw-auth-signup" class="bw-auth-button secondary" type="button">Crea account</button>
+            </div>
+          </form>
+          <div id="bw-auth-profile" class="bw-auth-signed" hidden>
+            <span id="bw-auth-email" class="bw-auth-email"></span>
+            <button id="bw-auth-signout" class="bw-auth-button secondary" type="button">Disconnetti</button>
+          </div>
+          <p id="bw-auth-feedback" class="bw-auth-feedback" role="status" aria-live="polite"></p>
+          <span class="bw-auth-local">Il login non importa, elimina o modifica le schedine. Salva prima un backup dal pulsante già presente nella pagina.</span>
+        </div>
+      </section>
       <section class="wallet-hero-grid">
         <article class="wallet-result-card wallet-active card">
           <span>ATTIVO</span>
@@ -229,5 +261,8 @@
   <script src="beta/patch-v11.8.5.js?v=11.8.5.5"></script>
   <script src="patch-v11.8.6.js?v=11.8.6.6"></script>
   <script src="cloud-wallet/export-backup.js?v=20261203"></script>
+  <script src="cloud-wallet/config.js?v=20261203"></script>
+  <script src="cloud-wallet/vendor/supabase.2.117.2.js?v=20261203"></script>
+  <script src="cloud-wallet/auth-ui.js?v=20261203"></script>
 </body>
 </html>

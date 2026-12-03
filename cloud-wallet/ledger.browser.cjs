@@ -60,6 +60,26 @@ async function run(browser,mobile){
  });
  assert.equal(blocked,true,'Storico Excel modificabile');
 
+ // Il percorso Puntate → Gioca deve salvare SOLO su Supabase,
+ // poi rimuovere dalla schedina temporanea le selezioni già registrate.
+ await page.evaluate(()=>{
+  localStorage.setItem('serieADataLab.ideas.v1',JSON.stringify([{
+   id:'test-pick-1',home:'Bologna',away:'Roma',market:'1',odds:2,
+   status:'evaluate',confidence:'medium',createdAt:Date.now()
+  }]));
+  localStorage.setItem('serieADataLab.slip.v1',JSON.stringify(['test-pick-1']));
+  document.querySelector('.nav-btn[data-page="ideas"]').click();
+ });
+ await page.waitForFunction(()=>document.querySelector('#playSlip')?.dataset.officialPlay==='1');
+ await page.locator('#slipStake').fill('5');
+ await page.locator('#slipPotentialInput').fill('10');
+ await page.locator('#playSlip').click();
+ await page.waitForFunction(()=>window.__bwTest.insertCount===2&&
+   window.BETWALLET_CLOUD_LEDGER.rows().length===4&&
+   document.querySelector('#walletBalance').textContent.includes('75,00'));
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('serieADataLab.slip.v1'))),[]);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('serieADataLab.wallet.v3')),before);
+
  // Nessuna cancellazione in cloud, nemmeno tramite API interna.
  const deleteBlocked=await page.evaluate(async()=>{
   const api=window.BETWALLET_CLOUD_LEDGER;

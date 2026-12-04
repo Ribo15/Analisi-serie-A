@@ -1,8 +1,13 @@
 name: Aggiorna formazioni sito (telefono)
-run-name: Aggiorna formazioni pubblicate - controlli di sicurezza
+run-name: Aggiorna formazioni pubblicate - controlli di sicurezza · ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
+    inputs:
+      request_id:
+        description: 'Codice di richiesta BetWallet (lascia vuoto per avvio manuale)'
+        required: false
+        type: string
 
 permissions:
   contents: write

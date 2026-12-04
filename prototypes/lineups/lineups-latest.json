@@ -1,6 +1,6 @@
 {
   "source": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-  "generated_at_utc": "2026-12-03T18:51:02.532346+00:00",
+  "generated_at_utc": "2026-12-04T11:54:22.127320+00:00",
   "lineups": [
     {
       "home": "Bologna",
@@ -49,7 +49,7 @@
           "prob": 0.51
         },
         {
-          "name": "Odgaard",
+          "name": "Piccoli",
           "prob": 0.51
         },
         {
@@ -72,15 +72,15 @@
         },
         {
           "name": "Hermoso",
-          "prob": 0.6
+          "prob": 0.95
         },
         {
           "name": "Lulli",
           "prob": 0.51
         },
         {
-          "name": "Konè M.",
-          "prob": 0.6
+          "name": "De Roon",
+          "prob": 0.51
         },
         {
           "name": "Cristante",
@@ -91,7 +91,7 @@
           "prob": 0.95
         },
         {
-          "name": "Mora",
+          "name": "Dybala",
           "prob": 0.51
         },
         {
@@ -99,7 +99,7 @@
           "prob": 0.95
         },
         {
-          "name": "Malen",
+          "name": "Castro S.",
           "prob": 0.51
         }
       ],
@@ -111,7 +111,8 @@
       ],
       "awayOut": [
         "Pellegrini Lo.",
-        "Rensch"
+        "Rensch",
+        "Vasquez D."
       ]
     },
     {
@@ -158,7 +159,7 @@
         },
         {
           "name": "Mota",
-          "prob": 0.95
+          "prob": 0.55
         },
         {
           "name": "Robinson J.",
@@ -187,28 +188,28 @@
           "prob": 0.95
         },
         {
-          "name": "Kaiki",
-          "prob": 0.55
+          "name": "Valle",
+          "prob": 0.51
         },
         {
           "name": "Perrone",
           "prob": 0.95
         },
         {
-          "name": "Da Cunha",
-          "prob": 0.95
+          "name": "Ricci S.",
+          "prob": 0.55
         },
         {
-          "name": "Liberali",
-          "prob": 0.55
+          "name": "Da Cunha",
+          "prob": 0.95
         },
         {
           "name": "Paz N.",
           "prob": 0.95
         },
         {
-          "name": "Baturina",
-          "prob": 0.95
+          "name": "Caqueret",
+          "prob": 0.51
         },
         {
           "name": "Douvikas",
@@ -302,19 +303,19 @@
           "prob": 0.95
         },
         {
-          "name": "Diouf",
-          "prob": 0.51
+          "name": "Spence",
+          "prob": 0.55
         },
         {
           "name": "Barella",
           "prob": 0.95
         },
         {
-          "name": "Sucic P.",
+          "name": "Zielinski",
           "prob": 0.51
         },
         {
-          "name": "Jones C.",
+          "name": "Sucic P.",
           "prob": 0.51
         },
         {
@@ -327,7 +328,7 @@
         },
         {
           "name": "Martinez L.",
-          "prob": 0.55
+          "prob": 0.6
         }
       ],
       "homeOut": [
@@ -356,8 +357,8 @@
           "prob": 0.95
         },
         {
-          "name": "Spinazzola",
-          "prob": 0.95
+          "name": "Di Lorenzo",
+          "prob": 0.51
         },
         {
           "name": "Beukema",
@@ -368,12 +369,12 @@
           "prob": 0.95
         },
         {
-          "name": "Olivera",
+          "name": "Spinazzola",
           "prob": 0.55
         },
         {
           "name": "Zambo Anguissa",
-          "prob": 0.95
+          "prob": 0.51
         },
         {
           "name": "Gilmour",
@@ -385,7 +386,7 @@
         },
         {
           "name": "Politano",
-          "prob": 0.95
+          "prob": 0.7
         },
         {
           "name": "Hojlund",
@@ -402,7 +403,7 @@
           "prob": 0.95
         },
         {
-          "name": "Ndaba",
+          "name": "Dembelè A.",
           "prob": 0.51
         },
         {
@@ -466,7 +467,7 @@
       "kickoff_local": "2026-12-06T12:30",
       "date": "2026-12-06",
       "time": "12:30",
-      "homeModule": "3-5-2",
+      "homeModule": "3-4-2-1",
       "awayModule": "4-4-2",
       "source": "SOS Fanta",
       "homeXI": [
@@ -495,12 +496,8 @@
           "prob": 0.95
         },
         {
-          "name": "Wiafe",
-          "prob": 0.6
-        },
-        {
           "name": "Frendrup",
-          "prob": 0.51
+          "prob": 0.95
         },
         {
           "name": "Ellertsson",
@@ -508,6 +505,10 @@
         },
         {
           "name": "Messias",
+          "prob": 0.55
+        },
+        {
+          "name": "El Shaarawy",
           "prob": 0.55
         },
         {
@@ -521,8 +522,8 @@
           "prob": 0.95
         },
         {
-          "name": "Patterson",
-          "prob": 0.95
+          "name": "Belghali",
+          "prob": 0.51
         },
         {
           "name": "Comuzzo",
@@ -564,8 +565,7 @@
       "homeOut": [
         "Robinho Junior",
         "Colombo",
-        "Ostigard",
-        "Baldanzi"
+        "Ostigard"
       ],
       "awayOut": [
         "Rodriguez R.",
@@ -671,12 +671,11 @@
         },
         {
           "name": "Krstovic",
-          "prob": 0.6
+          "prob": 0.95
         }
       ],
       "homeOut": [
         "Sutalo J.",
-        "Tavares N.",
         "Marusic"
       ],
       "awayOut": [
@@ -691,7 +690,7 @@
       "kickoff_local": "2026-12-06T18:00",
       "date": "2026-12-06",
       "time": "18:00",
-      "homeModule": "3-5-2",
+      "homeModule": "4-2-3-1",
       "awayModule": "3-4-2-1",
       "source": "SOS Fanta",
       "homeXI": [
@@ -709,27 +708,27 @@
         },
         {
           "name": "Lucumì",
-          "prob": 0.55
-        },
-        {
-          "name": "Celik",
-          "prob": 0.95
-        },
-        {
-          "name": "Mckennie",
-          "prob": 0.95
-        },
-        {
-          "name": "Douglas Luiz",
-          "prob": 0.51
-        },
-        {
-          "name": "Koopmeiners",
           "prob": 0.95
         },
         {
           "name": "Cambiaso",
-          "prob": 0.6
+          "prob": 0.51
+        },
+        {
+          "name": "Sarr P.",
+          "prob": 0.51
+        },
+        {
+          "name": "Koopmeiners",
+          "prob": 0.51
+        },
+        {
+          "name": "Conceicao",
+          "prob": 0.51
+        },
+        {
+          "name": "Mckennie",
+          "prob": 0.95
         },
         {
           "name": "Alajbegovic",
@@ -751,7 +750,7 @@
         },
         {
           "name": "Kabasele",
-          "prob": 0.51
+          "prob": 0.95
         },
         {
           "name": "Solet",
@@ -759,7 +758,7 @@
         },
         {
           "name": "Vojvoda",
-          "prob": 0.95
+          "prob": 0.55
         },
         {
           "name": "Zarraga",
@@ -1045,7 +1044,7 @@
       "homeXI": [
         {
           "name": "Christensen O.",
-          "prob": 0.95
+          "prob": 0.51
         },
         {
           "name": "Jimenez A.",
@@ -1068,8 +1067,8 @@
           "prob": 0.95
         },
         {
-          "name": "Fagioli",
-          "prob": 0.55
+          "name": "Oulai",
+          "prob": 0.51
         },
         {
           "name": "Brescianini",

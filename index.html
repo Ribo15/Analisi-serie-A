@@ -60,7 +60,7 @@
   <header class="site-header" aria-label="BetWallet">
     <div class="wrap header-spacer"><img class="betwallet-brand-logo" src="assets/betwallet-brand.webp?v=20261203.brand1" width="400" height="179" alt="BetWallet" decoding="async"></div>
   </header>
-  <div class="bw-toolbar"><div class="bw-account-slot"></div><details id="bwUpdateMenu"><summary>⟳ Aggiorna ▾</summary><div class="bw-update-options"><button id="bwRefreshData" type="button">Aggiorna dati</button><a href="https://github.com/Ribo15/Analisi-serie-A/actions" target="_blank" rel="noopener">Aggiorna formazioni · GitHub</a></div></details></div>
+  <div class="bw-toolbar"><div class="bw-account-slot"></div><details id="bwUpdateMenu"><summary>⟳ Aggiorna ▾</summary><div class="bw-update-options"><button id="bwRefreshData" type="button">Aggiorna dati</button><button id="bwTriggerLineups" type="button">Avvia aggiornamento formazioni</button><p id="bwLineupsStatus" role="status" aria-live="polite" hidden></p><a href="https://github.com/Ribo15/Analisi-serie-A/actions/workflows/lineups-mobile-test.yml" target="_blank" rel="noopener">Controlla esecuzione su GitHub</a></div></details></div>
   <nav class="main-nav" aria-label="Navigazione principale">
     <div class="wrap nav-inner">
       <button class="nav-btn active" data-page="wallet">Andamento scommesse</button>
@@ -302,6 +302,7 @@
   <script src="cloud-wallet/auth-ui.js?v=20261204.3"></script>
   <script src="cloud-wallet/ledger.js?v=20261203.2"></script>
   <script src="cloud-wallet/export-economic.js?v=20261203.1"></script>
+  <script src="prototypes/lineups/lineups-trigger.js?v=20261204.1"></script>
   <script>
     /* Aggiorna da GitHub Pages anche in modalita Home Screen su iPhone.
        Forza una nuova richiesta HTML senza cancellare i dati o il login. */

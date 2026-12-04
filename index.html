@@ -7,7 +7,7 @@
   <meta name="application-name" content="BetWallet">
   <meta name="apple-mobile-web-app-title" content="BetWallet">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="description" content="BetWallet: statistiche Serie A, pronostici e portafoglio personale delle schedine.">
   <link rel="manifest" href="manifest.webmanifest?v=20261203.brand2">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/betwallet-192.png?v=20261203.brand2">
@@ -22,12 +22,36 @@
   <link rel="stylesheet" href="cloud-wallet/auth-ui.css?v=20261203">
   <link rel="stylesheet" href="cloud-wallet/ledger.css?v=20261203.3">
   <link rel="stylesheet" href="assets/betwallet-brand.css?v=20261203.refresh1">
+<style>
+.site-header{height:auto!important;overflow:visible!important;padding:env(safe-area-inset-top,0px) 0 0!important;position:relative!important}
+.site-header .header-spacer{height:auto!important;min-height:0!important;padding:0;max-width:1120px}
+.site-header .betwallet-brand-logo{width:min(100%,760px);height:auto!important;max-height:200px;object-fit:contain}
+.bw-toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:1100;background:#081322;color:white;padding:8px max(12px,calc((100vw - 1120px)/2));display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bw-toolbar #bw-auth{margin:0!important;max-width:100%;width:100%;box-sizing:border-box}
+.bw-toolbar .bw-auth-toggle{min-height:48px;padding:8px!important;gap:6px!important}
+.bw-toolbar .bw-auth-title small,.bw-toolbar .bw-auth-mark{display:none!important}
+.bw-toolbar .bw-auth-title strong{font-size:12px}
+.bw-toolbar .wallet-local-pill{display:inline-block;margin:4px 0 0;font-size:10px;white-space:normal}
+.bw-account-slot{min-width:0;flex:1;max-width:420px}
+.bw-toolbar details{position:relative;flex:none}
+.bw-toolbar summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;padding:0 14px;background:#075bb6;border-radius:12px;font-weight:800;touch-action:manipulation}
+.bw-toolbar summary::-webkit-details-marker{display:none}
+.bw-update-options{position:absolute;right:0;top:100%;min-width:210px;background:#102744;border:1px solid #4673a0;border-radius:12px;padding:8px;display:grid;gap:6px;box-shadow:0 8px 20px #0005}
+.bw-update-options button,.bw-update-options a{display:flex;align-items:center;min-height:48px;padding:8px 12px;color:white;background:#164477;border:0;border-radius:8px;text-decoration:none;font:inherit;cursor:pointer}
+#page-wallet .wallet-page-head{display:none!important}
+#page-wallet .wallet-data-grid{order:2!important}
+#page-wallet .wallet-hero-grid{order:3!important}
+#page-wallet .bw-export-panel{order:99!important;padding:14px;margin:12px 0}
+.bw-export-panel summary{cursor:pointer;font-weight:800;padding:8px}
+.bw-export-panel .wallet-backup-tools,.bw-export-panel .wallet-cloud-export-tools{display:grid;gap:6px;margin:12px 0;justify-items:start}
+@media(max-width:760px){.site-header .betwallet-brand-logo{max-height:150px}.bw-toolbar{padding:8px 10px}.bw-toolbar .bw-auth-state{font-size:9px;padding:4px!important}.bw-toolbar .bw-auth-title strong{font-size:11px}.bw-toolbar summary{padding:0 10px;font-size:13px}.bw-toolbar #bw-auth-content{max-height:55vh;overflow:auto}}
+</style>
 </head>
 <body>
   <header class="site-header" aria-label="BetWallet">
     <div class="wrap header-spacer"><img class="betwallet-brand-logo" src="assets/betwallet-brand.webp?v=20261203.brand1" width="400" height="179" alt="BetWallet" decoding="async"></div>
-    <button id="bwRefreshData" class="bw-refresh-data" type="button" aria-label="Aggiorna dati, formazioni e applicazione">⟳ Aggiorna</button>
   </header>
+  <div class="bw-toolbar"><div class="bw-account-slot"></div><details id="bwUpdateMenu"><summary>⟳ Aggiorna ▾</summary><div class="bw-update-options"><button id="bwRefreshData" type="button">Aggiorna dati</button><a href="https://github.com/Ribo15/Analisi-serie-A/actions" target="_blank" rel="noopener">Aggiorna formazioni · GitHub</a></div></details></div>
   <nav class="main-nav" aria-label="Navigazione principale">
     <div class="wrap nav-inner">
       <button class="nav-btn active" data-page="wallet">Andamento scommesse</button>
@@ -299,5 +323,15 @@
       else restorePage();
     })();
   </script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const slot=document.querySelector('.bw-account-slot'),auth=document.getElementById('bw-auth'),pill=document.querySelector('#page-wallet .wallet-local-pill');
+ if(slot&&auth&&pill)slot.append(auth,pill);
+ const page=document.getElementById('page-wallet'),panel=document.createElement('details');
+ panel.className='card bw-export-panel';panel.innerHTML='<summary>Backup ed esportazione dati</summary>';
+ for(const node of page.querySelectorAll('.wallet-backup-tools,.wallet-cloud-export-tools'))panel.append(node);
+ page.append(panel);
+},{once:true});
+</script>
 </body>
 </html>

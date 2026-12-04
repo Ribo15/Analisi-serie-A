@@ -48,6 +48,7 @@ jobs:
           node --check app.js
           node --check patch-v11.8.js
           node --check prototypes/lineups/lineups-client.js
+          node --check prototypes/lineups/lineups-trigger.js
           node --test prototypes/lineups/test-client.cjs
 
       - name: Carica il nuovo JSON soltanto nella copia temporanea

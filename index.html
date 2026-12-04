@@ -38,6 +38,15 @@
 .bw-toolbar summary::-webkit-details-marker{display:none}
 .bw-update-options{position:absolute;right:0;top:100%;min-width:210px;background:#102744;border:1px solid #4673a0;border-radius:12px;padding:8px;display:grid;gap:6px;box-shadow:0 8px 20px #0005}
 .bw-update-options button,.bw-update-options a{display:flex;align-items:center;min-height:48px;padding:8px 12px;color:white;background:#164477;border:0;border-radius:8px;text-decoration:none;font:inherit;cursor:pointer}
+.bw-update-options{width:min(310px,calc(100vw - 20px))}
+.bw-update-options #bwTriggerLineups{background:#075bb6;color:#fff;font-weight:850;font-size:13px;line-height:1.35;touch-action:manipulation}
+.bw-update-options #bwTriggerLineups:disabled{opacity:.55;cursor:progress}
+.bw-update-options #bwLineupsStatus{display:block;color:#dbebff;font-size:12px;line-height:1.45;margin:4px 2px;padding:8px 10px;border-radius:8px;background:#082039;overflow-wrap:anywhere}
+.bw-update-options #bwLineupsStatus[hidden]{display:none}
+.bw-update-options #bwLineupsStatus[data-state="success"]{background:#10372e;color:#a6f2c8}
+.bw-update-options #bwLineupsStatus[data-state="error"]{background:#3e1f2c;color:#ffbdbd}
+.bw-update-options a{font-size:12px;min-height:40px;background:transparent;color:#bfdcff;text-decoration:underline}
+
 #page-wallet .wallet-page-head{display:none!important}
 #page-wallet .wallet-data-grid{order:2!important}
 #page-wallet .wallet-hero-grid{order:3!important}

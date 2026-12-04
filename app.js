@@ -545,16 +545,18 @@ allHost.querySelector('#downloadIdeas')?.addEventListener('click',downloadIdeas)
     return groups.flatMap(([group,lambda,prefix])=>ranges.map(([a,b])=>({label:`${group} · ${a}-${b}`,market:`${prefix} ${a}-${b}`,prob:poissonRange(lambda,a,b)})));
   }
   /* Una selezione dei pronostici è una idea, NON una schedina giocata e NON una quota reale. */
-function primePredictionIdea(home,away,market,conf){
+function primePredictionIdea(home,away,market,conf,direct=false){
  const value=String(market||'').trim();if(!home||!away||!value)return;
  const all=loadIdeas();
- const existing=all.find(x=>x.home===home&&x.away===away&&normalizeMarket(x.market)===normalizeMarket(value));
+ let existing=all.find(x=>x.home===home&&x.away===away&&normalizeMarket(x.market)===normalizeMarket(value));
  if(!existing){
   all.push({id:String(Date.now())+Math.random().toString(16).slice(2),home,away,market:value,odds:null,confidence:confToTrust(Number(conf)||0),status:'evaluate',note:'',createdAt:Date.now()});
   saveIdeas(all);
+  if(direct)existing=all[all.length-1];
  }
+ if(direct&&existing)saveSlip([...loadSlip(),String(existing.id)]);
  refreshIdeaViews();
- const message=existing?'Già presente nelle Puntate pensate':'Aggiunto alle Puntate pensate';
+ const message=direct?'Aggiunto alla schedina in preparazione':existing?'Già presente nelle Puntate pensate':'Aggiunto alle Puntate pensate';
  let toast=document.querySelector('#quickIdeaToast');
  if(!toast){toast=document.createElement('div');toast.id='quickIdeaToast';toast.className='quick-idea-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
  toast.textContent=message;toast.classList.add('visible');
@@ -562,7 +564,7 @@ function primePredictionIdea(home,away,market,conf){
  window.__quickIdeaToastTimer=setTimeout(()=>toast.classList.remove('visible'),1600);
 }
 document.addEventListener('ribo:prediction-pick',e=>{
- const d=e.detail||{};primePredictionIdea(d.home,d.away,d.market,d.conf);
+ const d=e.detail||{};primePredictionIdea(d.home,d.away,d.market,d.conf,d.direct===true);
 });
 function attachPredictionPickHandlers(root,home,away){
     root.querySelectorAll('[data-market][data-conf]').forEach(b=>{

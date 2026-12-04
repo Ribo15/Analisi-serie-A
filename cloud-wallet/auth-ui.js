@@ -82,6 +82,13 @@
         flowType:'implicit'
       }
     });
+    const reset=document.createElement('button');reset.type='button';reset.className='bw-auth-button secondary';reset.textContent='Password dimenticata?';signup.after(reset);
+    const change=document.createElement('button');change.type='button';change.className='bw-auth-button secondary';change.textContent='Cambia password';signout.before(change);
+    const recovery=document.createElement('form');recovery.hidden=true;recovery.innerHTML='<label>Nuova password <input type="password" autocomplete="new-password" minlength="12" required></label><label>Conferma password <input type="password" autocomplete="new-password" minlength="12" required></label><button type="submit" class="bw-auth-button">Salva nuova password</button>';profile.after(recovery);
+    function openRecovery(){panel.hidden=false;toggle.setAttribute('aria-expanded','true');recovery.hidden=false;}
+    reset.addEventListener('click',async()=>{if(!inputEmail.checkValidity()){inputEmail.reportValidity();return;}reset.disabled=true;try{const {error}=await client.auth.resetPasswordForEmail(inputEmail.value.trim(),{redirectTo:cfg.redirectUrl});if(error)throw error;message('Se l’account esiste, controlla la tua email.','success');}catch(e){message(errorText(e),'error');}finally{reset.disabled=false;}});
+    change.addEventListener('click',openRecovery);
+    recovery.addEventListener('submit',async e=>{e.preventDefault();const [a,b]=recovery.querySelectorAll('input');if(a.value!==b.value){message('Le password non coincidono.','error');return;}const submit=recovery.querySelector('button');submit.disabled=true;try{const {error}=await client.auth.updateUser({password:a.value});if(error)throw error;recovery.reset();recovery.hidden=true;message('Password aggiornata.','success');}catch(e){message(errorText(e),'error');}finally{submit.disabled=false;}});
     async function runAuth(kind){
       if(busy)return;
       const addr=inputEmail.value.trim();
@@ -137,6 +144,8 @@
     window.BETWALLET_SUPABASE_CLIENT = client;
     client.auth.onAuthStateChange((_event,session)=>{
       showUser(session?.user||null);
+      if(_event==='PASSWORD_RECOVERY')openRecovery();
+      if(_event==='SIGNED_OUT'){recovery.reset();recovery.hidden=true;}
       // Il modulo ledger recupera i dati protetti da Supabase dopo l'accesso.
     });
     client.auth.getUser().then(({data,error})=>{

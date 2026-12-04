@@ -5,22 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#08111f">
-  <title>Analisi Serie A — Beta</title>
-  <style>body{margin:0;background:#08111f;color:#fff;font-family:system-ui,-apple-system,sans-serif}.beta-loading{display:grid;place-items:center;min-height:100px;padding:24px;font-size:14px}</style>
+  <title>BetWallet · Demo visitatori</title>
+  <style>body{margin:0;background:#08111f;color:#fff;font-family:system-ui,-apple-system,sans-serif}.beta-loading{display:grid;place-items:center;min-height:110px;padding:24px;font-size:14px}</style>
 </head>
 <body>
-  <div class="beta-loading">Apertura versione beta…</div>
+  <div class="beta-loading">Apertura BetWallet demo, senza login…</div>
   <script>
   (async()=>{
     try{
-      const r=await fetch('../index.html?betaSource='+Date.now(),{cache:'no-store'});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      let html=await r.text();
-      html=html.replace('<head>','<head><base href="../"><meta name="robots" content="noindex,nofollow">');
-      html=html.replace('<script src="beta/wallet-excel-snapshot.js?v=20261118"><\/script>','<script src="beta/beta-storage-v1.js?v=2"><\/script><script src="beta/wallet-excel-snapshot.js?v=20261118"><\/script>');
+      const response=await fetch('../index.html?betaSource='+Date.now(),{cache:'no-store'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      let html=await response.text();
+      if(!html.includes('<head>')||!html.includes('</head>'))
+        throw new Error('Struttura pagina inattesa');
+
+      // Pull the current production interface and features, but NEVER load
+      // any browser credential, Supabase login, cloud writes or privileged Actions triggers.
+      html=html.replace('<head>',
+        '<head><base href="../"><meta name="robots" content="noindex,nofollow">');
+      html=html.replace(/<link\s+rel="manifest"[^>]*>\s*/g,'');
+      html=html.replace(/<script\s+src="(?:cloud-wallet\/[^"]+|beta\/wallet-excel-[^"]+|beta\/beta-storage-v1\.js[^"]*|prototypes\/lineups\/lineups-trigger\.js[^"]*)"\s*><\/script>\s*/g,'');
+      // Keep public site branding, analyses, calendar and prediction cards.
+      // No login form: the demo is guest-only.
+      html=html.replace(/<section id="bw-auth"[\s\S]*?<\/section>/,'');
+      html=html.replace(/<button id="bwTriggerLineups"[^>]*>[^<]*<\/button>/,'');
+      html=html.replace(/<p id="bwLineupsStatus"[^>]*><\/p>/,'');
+      html=html.replace(/<a href="https:\/\/github\.com\/Ribo15\/Analisi-serie-A\/actions\/workflows\/lineups-mobile-test\.yml"[^>]*>[^<]*<\/a>/,'');
+
+      const appScript=/(<script\s+src="app\.js\?[^"]+"\s*><\/script>)/;
+      if(!appScript.test(html))throw new Error('Script applicazione non trovato');
+      html=html.replace(appScript,'<script src="beta/demo-sandbox-v2.js?v=3"><\/script>$1');
+      html=html.replace('</head>','<link rel="stylesheet" href="beta/demo-sandbox-v2.css?v=3"></head>');
+      // Refuse to render if a future version of the live app would leak cloud code.
+      if(/<script\s+src="cloud-wallet\//.test(html))
+        throw new Error('Protezione demo: script cloud non autorizzato');
+      if(!html.includes('beta/demo-sandbox-v2.js'))
+        throw new Error('Protezione demo assente');
       document.open();document.write(html);document.close();
-    }catch(e){
-      document.body.innerHTML='<div class="beta-loading">Impossibile caricare la beta. <a style="color:#8fc7ff" href="../">Apri la versione principale</a></div>';
+    }catch(error){
+      document.body.innerHTML='<div class="beta-loading">Demo temporaneamente non disponibile. Riprova più tardi.</div>';
+      console.error('BetWallet demo: avvio sicuro non riuscito',error);
     }
   })();
   </script>

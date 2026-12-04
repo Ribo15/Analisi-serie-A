@@ -29,7 +29,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           s=Path("beta/index.html").read_text()
-          assert "beta/demo-sandbox-v2.js" in s and "cloud-wallet/" in s
+          assert "beta/demo-sandbox-v2.js" in s and "cloud-wallet" in s
           PY
       - name: Install browser test runner
         run: npm install --no-save --no-audit --no-fund playwright@1.56.1

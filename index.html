@@ -45,7 +45,15 @@
 .bw-export-panel summary{cursor:pointer;font-weight:800;padding:8px}
 .bw-export-panel .wallet-backup-tools,.bw-export-panel .wallet-cloud-export-tools{display:grid;gap:6px;margin:12px 0;justify-items:start}
 @media(max-width:760px){.site-header .betwallet-brand-logo{max-height:150px}.bw-toolbar{padding:8px 10px}.bw-toolbar .bw-auth-state{font-size:9px;padding:4px!important}.bw-toolbar .bw-auth-title strong{font-size:11px}.bw-toolbar summary{padding:0 10px;font-size:13px}.bw-toolbar #bw-auth-content{max-height:55vh;overflow:auto}}
-.bw-direct-pick{display:block;min-height:44px;margin:5px 0 0;padding:6px 10px;border:1px solid #1976cf;border-radius:8px;background:#075bb6;color:white;font-weight:700;cursor:pointer;touch-action:manipulation}
+.bw-toolbar #bwUpdateMenu{border:0!important;margin:0!important;padding:0!important}
+.bw-toolbar #bwUpdateMenu>summary{color:#000!important;background:#68baff!important;border:0!important;font-weight:850!important}
+.bw-pick-wrap{min-width:0;display:flex;flex-direction:column;gap:4px}
+.bw-pick-wrap> :first-child{flex:1;min-width:0;width:100%;box-sizing:border-box}
+.bw-pick-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.bw-direct-pick{min-width:0;min-height:44px;padding:4px 2px;border:1px solid #1976cf;border-radius:7px;background:#075bb6;color:white;font-size:12px;font-weight:750;cursor:pointer;touch-action:manipulation}
+.bw-direct-pick:first-child{background:#e8f3ff;color:#104b82}
+.bw-direct-pick:active{filter:brightness(.85)}
+@media(max-width:430px){.bw-direct-pick{font-size:11px}}
 </style>
 </head>
 <body>
@@ -335,10 +343,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const root=document.getElementById('predictionSingle');
  function addDirectButtons(){
   for(const pick of root.querySelectorAll('[data-official-market],[data-market][data-conf]')){
-   if(pick.nextElementSibling?.classList.contains('bw-direct-pick'))continue;
-   const b=document.createElement('button');b.type='button';b.className='bw-direct-pick';b.textContent='+ Schedina';
-   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();document.dispatchEvent(new CustomEvent('ribo:prediction-pick',{detail:{home:document.getElementById('predictionHomeTeam').value,away:document.getElementById('predictionAwayTeam').value,market:pick.dataset.officialMarket||pick.dataset.market,conf:Number(pick.dataset.officialConf||pick.dataset.conf),direct:true}}));});
-   pick.after(b);
+   if(pick.parentElement.classList.contains('bw-pick-wrap'))continue;
+   const wrap=document.createElement('div');wrap.className='bw-pick-wrap';
+   const actions=document.createElement('div');actions.className='bw-pick-actions';
+   for(const direct of [false,true]){
+    const b=document.createElement('button');b.type='button';b.className='bw-direct-pick';b.textContent=direct?'+ Schedina':'+ Puntate';
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();document.dispatchEvent(new CustomEvent('ribo:prediction-pick',{detail:{home:document.getElementById('predictionHomeTeam').value,away:document.getElementById('predictionAwayTeam').value,market:pick.dataset.officialMarket||pick.dataset.market,conf:Number(pick.dataset.officialConf||pick.dataset.conf),direct}}));});
+    actions.append(b);
+   }
+   pick.before(wrap);wrap.append(pick,actions);
   }
  }
  if(root){new MutationObserver(addDirectButtons).observe(root,{childList:true,subtree:true});addDirectButtons();}

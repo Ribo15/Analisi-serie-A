@@ -1,0 +1,42 @@
+/* Public read-only demo: visually distinct from the private account. */
+#bwDemoBanner{
+  display:flex;flex-direction:column;gap:4px;
+  padding:12px max(16px,calc((100vw - 1120px)/2));
+  border-block:1px solid #a48a39;background:linear-gradient(105deg,#132237,#172e4a);
+  color:#e7f2ff;line-height:1.45
+}
+#bwDemoBanner strong{color:#ffd86a;letter-spacing:.07em;font-size:12px}
+#bwDemoBanner span{font-size:13px;font-weight:700}
+#bwDemoBanner small{color:#b6c8dd;font-size:11px}
+.bw-demo-guest{
+  display:flex;align-items:center;min-height:44px;
+  font-size:12px;letter-spacing:.065em;font-weight:850;color:#b9daff
+}
+.bw-demo-readonly #bw-auth,
+.bw-demo-readonly .wallet-form-card,
+.bw-demo-readonly #walletForm,
+.bw-demo-readonly #walletClear,
+.bw-demo-readonly .delete-move,
+.bw-demo-readonly .played-slip-actions,
+.bw-demo-readonly .wallet-backup-tools,
+.bw-demo-readonly .wallet-cloud-export-tools,
+.bw-demo-readonly .bw-export-panel,
+.bw-demo-readonly .wallet-local-pill,
+.bw-demo-readonly .wallet-local-note,
+.bw-demo-readonly .bw-pick-actions,
+.bw-demo-readonly #playSlip,
+.bw-demo-readonly .slip-play-box,
+.bw-demo-readonly #bwTriggerLineups,
+.bw-demo-readonly #bwLineupsStatus,
+.bw-demo-readonly .bw-direct-pick,
+.bw-demo-readonly .all-ideas-card button,
+.bw-demo-readonly .slip-card button,
+.bw-demo-readonly .official-principal-card[role="button"]::after{display:none!important}
+.bw-demo-readonly #bwUpdateMenu .bw-update-options>a{display:none!important}
+.bw-demo-readonly .official-next-card{border:1px solid #3c78bc;box-shadow:0 6px 25px rgba(0,83,164,.12)}
+.bw-demo-readonly .wallet-slip-review-summary{border-color:#3c78bc}
+@media(max-width:460px){
+ #bwDemoBanner{padding:10px 12px}
+ #bwDemoBanner span{font-size:12px}
+ .bw-demo-guest{font-size:11px}
+}

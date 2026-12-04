@@ -45,6 +45,7 @@
 .bw-export-panel summary{cursor:pointer;font-weight:800;padding:8px}
 .bw-export-panel .wallet-backup-tools,.bw-export-panel .wallet-cloud-export-tools{display:grid;gap:6px;margin:12px 0;justify-items:start}
 @media(max-width:760px){.site-header .betwallet-brand-logo{max-height:150px}.bw-toolbar{padding:8px 10px}.bw-toolbar .bw-auth-state{font-size:9px;padding:4px!important}.bw-toolbar .bw-auth-title strong{font-size:11px}.bw-toolbar summary{padding:0 10px;font-size:13px}.bw-toolbar #bw-auth-content{max-height:55vh;overflow:auto}}
+.bw-direct-pick{display:block;min-height:44px;margin:5px 0 0;padding:6px 10px;border:1px solid #1976cf;border-radius:8px;background:#075bb6;color:white;font-weight:700;cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -281,7 +282,7 @@
   <script src="beta/wallet-excel-g13-lost.js?v=20261127"></script>
   <script src="beta/wallet-excel-g13-final.js?v=20261202"></script>
   <script src="prototypes/lineups/lineups-client.js?v=1"></script>
-  <script src="app.js?v=11.7.8"></script>
+  <script src="app.js?v=11.7.9"></script>
   <script src="patch-v11.8.js?v=11.8.8"></script>
   <script src="patch-v11.8.2.js?v=11.8.2.1"></script>
   <script src="beta/patch-v11.8.4.js?v=11.8.4.1"></script>
@@ -331,6 +332,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  panel.className='card bw-export-panel';panel.innerHTML='<summary>Backup ed esportazione dati</summary>';
  for(const node of page.querySelectorAll('.wallet-backup-tools,.wallet-cloud-export-tools'))panel.append(node);
  page.append(panel);
+ const root=document.getElementById('predictionSingle');
+ function addDirectButtons(){
+  for(const pick of root.querySelectorAll('[data-official-market],[data-market][data-conf]')){
+   if(pick.nextElementSibling?.classList.contains('bw-direct-pick'))continue;
+   const b=document.createElement('button');b.type='button';b.className='bw-direct-pick';b.textContent='+ Schedina';
+   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();document.dispatchEvent(new CustomEvent('ribo:prediction-pick',{detail:{home:document.getElementById('predictionHomeTeam').value,away:document.getElementById('predictionAwayTeam').value,market:pick.dataset.officialMarket||pick.dataset.market,conf:Number(pick.dataset.officialConf||pick.dataset.conf),direct:true}}));});
+   pick.after(b);
+  }
+ }
+ if(root){new MutationObserver(addDirectButtons).observe(root,{childList:true,subtree:true});addDirectButtons();}
 },{once:true});
 </script>
 </body>

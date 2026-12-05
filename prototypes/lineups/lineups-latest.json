@@ -1,6 +1,6 @@
 {
   "source": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-  "generated_at_utc": "2026-12-05T09:37:22.662144+00:00",
+  "generated_at_utc": "2026-12-05T13:32:53.124941+00:00",
   "lineups": [
     {
       "home": "Bologna",
@@ -127,93 +127,93 @@
       "homeXI": [
         {
           "name": "Thiam",
-          "prob": 0.51
+          "prob": 1.0
         },
         {
           "name": "Kouadio",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
-          "name": "Goglichidze",
-          "prob": 0.51
+          "name": "Ziolkowski",
+          "prob": 1.0
         },
         {
-          "name": "Carboni A.",
-          "prob": 0.51
+          "name": "Lucchesi",
+          "prob": 1.0
         },
         {
           "name": "Birindelli",
-          "prob": 0.6
+          "prob": 1.0
         },
         {
           "name": "Pessina",
-          "prob": 0.51
+          "prob": 1.0
         },
         {
           "name": "Colombo L.",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Mangas",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Mota",
-          "prob": 0.51
+          "prob": 1.0
         },
         {
           "name": "Robinson J.",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Varela G.",
-          "prob": 0.95
+          "prob": 1.0
         }
       ],
       "awayXI": [
         {
           "name": "Butez",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Couto",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Chalobah T.",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Ramon",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Valle",
-          "prob": 0.51
+          "prob": 1.0
         },
         {
           "name": "Perrone",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Ricci S.",
-          "prob": 0.55
+          "prob": 1.0
         },
         {
           "name": "Da Cunha",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Paz N.",
-          "prob": 0.95
+          "prob": 1.0
         },
         {
           "name": "Caqueret",
-          "prob": 0.51
+          "prob": 1.0
         },
         {
           "name": "Douvikas",
-          "prob": 0.95
+          "prob": 1.0
         }
       ],
       "homeOut": [
@@ -820,7 +820,7 @@
           "prob": 0.95
         },
         {
-          "name": "Gila",
+          "name": "Tomori",
           "prob": 0.95
         },
         {
@@ -911,7 +911,8 @@
         "Saelemaekers",
         "Terracciano",
         "Gabbia",
-        "Chukwueze"
+        "Chukwueze",
+        "Gila"
       ],
       "awayOut": [
         "Valenti",

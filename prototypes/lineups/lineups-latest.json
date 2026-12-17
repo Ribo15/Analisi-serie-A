@@ -1,6 +1,6 @@
 {
   "source": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-  "generated_at_utc": "2026-12-17T14:12:30.039859+00:00",
+  "generated_at_utc": "2026-12-17T17:58:18.544932+00:00",
   "lineups": [
     {
       "home": "Frosinone",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Tavares N.",
-          "prob": 0.55
+          "prob": 0.51
         },
         {
           "name": "Frattesi",
@@ -100,7 +100,7 @@
         },
         {
           "name": "Zaccagni",
-          "prob": 0.51
+          "prob": 0.6
         }
       ],
       "homeOut": [
@@ -487,7 +487,7 @@
         },
         {
           "name": "Hermoso",
-          "prob": 0.95
+          "prob": 0.51
         },
         {
           "name": "Ghilardi",
@@ -695,120 +695,6 @@
       ]
     },
     {
-      "home": "Torino",
-      "away": "Cagliari",
-      "kickoff_local": "2026-12-20T15:00",
-      "date": "2026-12-20",
-      "time": "15:00",
-      "homeModule": "3-5-2",
-      "awayModule": "4-3-2-1",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Perri",
-          "prob": 0.55
-        },
-        {
-          "name": "Coco",
-          "prob": 0.95
-        },
-        {
-          "name": "Ismajli",
-          "prob": 0.95
-        },
-        {
-          "name": "Comert",
-          "prob": 0.95
-        },
-        {
-          "name": "Patterson",
-          "prob": 0.51
-        },
-        {
-          "name": "Braganca",
-          "prob": 0.6
-        },
-        {
-          "name": "Mandragora",
-          "prob": 0.95
-        },
-        {
-          "name": "Casadei",
-          "prob": 0.55
-        },
-        {
-          "name": "Gineitis",
-          "prob": 0.95
-        },
-        {
-          "name": "Adams C.",
-          "prob": 0.95
-        },
-        {
-          "name": "Simeone",
-          "prob": 0.55
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Caprile",
-          "prob": 0.95
-        },
-        {
-          "name": "Zè Pedro",
-          "prob": 0.95
-        },
-        {
-          "name": "Deiola",
-          "prob": 0.95
-        },
-        {
-          "name": "Rodriguez Ju.",
-          "prob": 0.95
-        },
-        {
-          "name": "Obert",
-          "prob": 0.95
-        },
-        {
-          "name": "Romano",
-          "prob": 0.95
-        },
-        {
-          "name": "Winks",
-          "prob": 0.95
-        },
-        {
-          "name": "Adopo",
-          "prob": 0.95
-        },
-        {
-          "name": "Grandu",
-          "prob": 0.51
-        },
-        {
-          "name": "Maldini",
-          "prob": 0.95
-        },
-        {
-          "name": "Nzola",
-          "prob": 0.51
-        }
-      ],
-      "homeOut": [
-        "Belghali",
-        "Comuzzo",
-        "Rodriguez R."
-      ],
-      "awayOut": [
-        "Felici",
-        "Liteta",
-        "Mina",
-        "Mendy P.",
-        "Kofler"
-      ]
-    },
-    {
       "home": "Venezia",
       "away": "Monza",
       "kickoff_local": "2026-12-20T15:00",
@@ -923,6 +809,119 @@
         "Forson O.",
         "Birindelli",
         "Lucchesi"
+      ]
+    },
+    {
+      "home": "Torino",
+      "away": "Cagliari",
+      "kickoff_local": "2026-12-20T15:00",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "homeModule": "3-5-2",
+      "awayModule": "4-3-2-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Perri",
+          "prob": 0.55
+        },
+        {
+          "name": "Coco",
+          "prob": 0.95
+        },
+        {
+          "name": "Ismajli",
+          "prob": 0.95
+        },
+        {
+          "name": "Comert",
+          "prob": 0.95
+        },
+        {
+          "name": "Patterson",
+          "prob": 0.51
+        },
+        {
+          "name": "Braganca",
+          "prob": 0.6
+        },
+        {
+          "name": "Mandragora",
+          "prob": 0.95
+        },
+        {
+          "name": "Casadei",
+          "prob": 0.55
+        },
+        {
+          "name": "Gineitis",
+          "prob": 0.95
+        },
+        {
+          "name": "Adams C.",
+          "prob": 0.95
+        },
+        {
+          "name": "Simeone",
+          "prob": 0.55
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Caprile",
+          "prob": 0.95
+        },
+        {
+          "name": "Zè Pedro",
+          "prob": 0.95
+        },
+        {
+          "name": "Deiola",
+          "prob": 0.95
+        },
+        {
+          "name": "Rodriguez Ju.",
+          "prob": 0.95
+        },
+        {
+          "name": "Obert",
+          "prob": 0.95
+        },
+        {
+          "name": "Romano",
+          "prob": 0.95
+        },
+        {
+          "name": "Winks",
+          "prob": 0.95
+        },
+        {
+          "name": "Adopo",
+          "prob": 0.95
+        },
+        {
+          "name": "Grandu",
+          "prob": 0.51
+        },
+        {
+          "name": "Maldini",
+          "prob": 0.95
+        },
+        {
+          "name": "Nzola",
+          "prob": 0.51
+        }
+      ],
+      "homeOut": [
+        "Belghali",
+        "Comuzzo",
+        "Rodriguez R."
+      ],
+      "awayOut": [
+        "Felici",
+        "Liteta",
+        "Mendy P.",
+        "Kofler"
       ]
     },
     {

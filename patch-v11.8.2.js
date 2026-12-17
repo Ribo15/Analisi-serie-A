@@ -38,7 +38,7 @@ function renderHost(host,page){
   const s=selected(page);
   if(!s.home||!s.away)return;
   const h=nextFixture(s.home,s.round),a=nextFixture(s.away,s.round);
-  const key=[s.home,s.away,s.round,h?.home,h?.away,h?.round,a?.home,a?.away,a?.round].join('|');
+  const key=[s.home,s.away,s.round,h?.home,h?.away,h?.round,h?.date,a?.home,a?.away,a?.round,a?.date].join('|');
   if(host.dataset.nextV2===key&&host.querySelector('.next-v2-grid'))return;
   host.dataset.nextV2=key;
   host.innerHTML=`<div class="next-v2-title"><strong>Prossima giornata</strong></div><div class="next-v2-grid">${block(s.home,h)}${block(s.away,a)}</div>`;

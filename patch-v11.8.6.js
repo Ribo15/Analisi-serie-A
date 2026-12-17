@@ -173,6 +173,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('change',e=>{if(e.target.matches('#predictionHomeTeam,#predictionAwayTeam,.shared-round-select,.shared-match-select'))schedule(60)},true);
 document.addEventListener('click',e=>{if(e.target.closest('[data-lu],.nav-btn[data-page="wallet"],.nav-btn[data-page="ideas"]'))schedule(100)},true);
 document.addEventListener('click',e=>{const b=e.target.closest('#playSlip');if(!b||b.dataset.officialPlay!=='1')return;e.preventDefault();e.stopImmediatePropagation();playSlipOfficial()},true);
+window.addEventListener('ribo:lineups-updated', () => schedule(0));
 window.addEventListener('storage',()=>schedule(0));window.addEventListener('ribo:wallet-changed',()=>schedule(0));
 setInterval(()=>{const el=$('[data-official-countdown]');if(el){const open=walletRows().filter(x=>x.type==='bet'&&x.status==='open'),next=nextActive(open);if(next)el.textContent=countdown(next.dt)}},1000);
 })();

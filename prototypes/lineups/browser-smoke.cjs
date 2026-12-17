@@ -1,4 +1,4 @@
-/* Smoke test visuale su Chromium: solo nel ramo di prova. */
+/* Controlli browser prima della pubblicazione. */
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -31,7 +31,7 @@ async function main() {
     const page = await mobile.newPage();
     page.on('pageerror', e => issues.push('mobile: ' + e.message));
     await page.goto(URL, {waitUntil:'domcontentloaded'});
-    await page.waitForFunction(() => window.RIBO_LINEUPS && window.RIBO_LINEUPS.status === 'live', {timeout:15000});
+    await page.waitForFunction(() => window.RIBO_LINEUPS && window.RIBO_LINEUPS.status === 'live', null, {timeout:15000});
     const card = await openCalendar(page);
     const label = (await card.locator('.lineup-source').innerText()).trim();
     assert(label.includes('SOS Fanta'), 'Fonte aggiornata non visibile in calendario');
@@ -51,17 +51,14 @@ async function main() {
     assert((await page.locator('#predictionInlineLineup .lineup-source').innerText()).includes('SOS Fanta'),'Pronostici: deve usare fonte aggiornata');
     console.log('MOBILE LIVE OK - fonte:', label, '- match:', liveSourceCount, '- Dati Match e Pronostici: OK');
 
-    // Test senza rete JSON: ripristino Excel, senza errori.
-    const offline = await browser.newContext({viewport:{width:390,height:844}, deviceScaleFactor:1, isMobile:true, hasTouch:true});
-    const oldPage = await offline.newPage();
-    oldPage.on('pageerror', e => issues.push('fallback: ' + e.message));
-    await oldPage.route('**/prototypes/lineups/lineups-latest.json*', route => route.abort());
-    await oldPage.goto(URL, {waitUntil:'domcontentloaded'});
-    await oldPage.waitForFunction(() => window.RIBO_LINEUPS && window.RIBO_LINEUPS.status === 'excel', {timeout:15000});
-    const oldCard = await openCalendar(oldPage);
+    // Simula un nuovo avvio sul dispositivo dopo aver perso l'accesso al JSON.
+    await page.route('**/prototypes/lineups/lineups-latest.json*', route => route.abort());
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.waitForFunction(() => window.RIBO_LINEUPS?.status === 'saved', null, {timeout:15000});
+    const oldCard = await openCalendar(page);
     const fallbackLabel = (await oldCard.locator('.lineup-source').innerText()).trim();
-    assert.equal(fallbackLabel,'Excel','Fallback deve mantenere formazioni Excel');
-    await oldPage.screenshot({path:path.join(SCREENSHOTS,'formazioni-fallback-iphone.png'), fullPage:false});
+    assert.match(fallbackLabel, /ultima copia disponibile/);
+    await page.screenshot({path:path.join(SCREENSHOTS,'formazioni-fallback-iphone.png'), fullPage:false});
     console.log('MOBILE FALLBACK OK - fonte:', fallbackLabel);
 
     // Verifica desktop senza cambiare dati del sito.
@@ -69,7 +66,7 @@ async function main() {
     const desk = await desktop.newPage();
     desk.on('pageerror', e => issues.push('desktop: ' + e.message));
     await desk.goto(URL, {waitUntil:'domcontentloaded'});
-    await desk.waitForFunction(() => window.RIBO_LINEUPS && window.RIBO_LINEUPS.status === 'live', {timeout:15000});
+    await desk.waitForFunction(() => window.RIBO_LINEUPS && window.RIBO_LINEUPS.status === 'live', null, {timeout:15000});
     const deskCard = await openCalendar(desk);
     assert((await deskCard.locator('.lineup-source').innerText()).includes('SOS Fanta'));
     await desk.screenshot({path:path.join(SCREENSHOTS,'formazioni-online-desktop.png'), fullPage:false});
@@ -81,7 +78,7 @@ async function main() {
     } else {
       console.log('BROWSER SMOKE: PASS (mobile, fallback, desktop). Nessuna eccezione JavaScript');
     }
-    await mobile.close();await offline.close();await desktop.close();
+    await mobile.close();await desktop.close();
   } finally {
     await browser.close();
   }

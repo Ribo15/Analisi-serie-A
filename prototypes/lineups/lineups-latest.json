@@ -1,242 +1,15 @@
 {
   "source": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-  "generated_at_utc": "2026-12-05T13:32:53.124941+00:00",
+  "generated_at_utc": "2026-12-17T14:12:30.039859+00:00",
   "lineups": [
     {
-      "home": "Bologna",
-      "away": "Roma",
-      "kickoff_local": "2026-12-04T20:45",
-      "date": "2026-12-04",
-      "time": "20:45",
-      "homeModule": "3-4-3",
-      "awayModule": "3-4-2-1",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Skorupski",
-          "prob": 1.0
-        },
-        {
-          "name": "Darmian",
-          "prob": 1.0
-        },
-        {
-          "name": "Casale",
-          "prob": 1.0
-        },
-        {
-          "name": "Theate",
-          "prob": 1.0
-        },
-        {
-          "name": "Zortea",
-          "prob": 1.0
-        },
-        {
-          "name": "Pobega",
-          "prob": 1.0
-        },
-        {
-          "name": "Ferguson",
-          "prob": 1.0
-        },
-        {
-          "name": "Alhassane",
-          "prob": 1.0
-        },
-        {
-          "name": "Orsolini",
-          "prob": 1.0
-        },
-        {
-          "name": "Odgaard",
-          "prob": 1.0
-        },
-        {
-          "name": "Cambiaghi",
-          "prob": 1.0
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Svilar",
-          "prob": 1.0
-        },
-        {
-          "name": "Mancini",
-          "prob": 1.0
-        },
-        {
-          "name": "Balerdi",
-          "prob": 1.0
-        },
-        {
-          "name": "Koulierakis",
-          "prob": 1.0
-        },
-        {
-          "name": "Molina N.",
-          "prob": 1.0
-        },
-        {
-          "name": "De Roon",
-          "prob": 1.0
-        },
-        {
-          "name": "Cristante",
-          "prob": 1.0
-        },
-        {
-          "name": "Wesley",
-          "prob": 1.0
-        },
-        {
-          "name": "Dybala",
-          "prob": 1.0
-        },
-        {
-          "name": "Mora",
-          "prob": 1.0
-        },
-        {
-          "name": "Castro S.",
-          "prob": 1.0
-        }
-      ],
-      "homeOut": [
-        "El Azzouzi O.",
-        "Happonen",
-        "Enem",
-        "Holm"
-      ],
-      "awayOut": [
-        "Pellegrini Lo.",
-        "Rensch",
-        "Vasquez D."
-      ]
-    },
-    {
-      "home": "Monza",
-      "away": "Como",
-      "kickoff_local": "2026-12-05T15:00",
-      "date": "2026-12-05",
-      "time": "15:00",
-      "homeModule": "3-4-2-1",
-      "awayModule": "4-2-3-1",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Thiam",
-          "prob": 1.0
-        },
-        {
-          "name": "Kouadio",
-          "prob": 1.0
-        },
-        {
-          "name": "Ziolkowski",
-          "prob": 1.0
-        },
-        {
-          "name": "Lucchesi",
-          "prob": 1.0
-        },
-        {
-          "name": "Birindelli",
-          "prob": 1.0
-        },
-        {
-          "name": "Pessina",
-          "prob": 1.0
-        },
-        {
-          "name": "Colombo L.",
-          "prob": 1.0
-        },
-        {
-          "name": "Mangas",
-          "prob": 1.0
-        },
-        {
-          "name": "Mota",
-          "prob": 1.0
-        },
-        {
-          "name": "Robinson J.",
-          "prob": 1.0
-        },
-        {
-          "name": "Varela G.",
-          "prob": 1.0
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Butez",
-          "prob": 1.0
-        },
-        {
-          "name": "Couto",
-          "prob": 1.0
-        },
-        {
-          "name": "Chalobah T.",
-          "prob": 1.0
-        },
-        {
-          "name": "Ramon",
-          "prob": 1.0
-        },
-        {
-          "name": "Valle",
-          "prob": 1.0
-        },
-        {
-          "name": "Perrone",
-          "prob": 1.0
-        },
-        {
-          "name": "Ricci S.",
-          "prob": 1.0
-        },
-        {
-          "name": "Da Cunha",
-          "prob": 1.0
-        },
-        {
-          "name": "Paz N.",
-          "prob": 1.0
-        },
-        {
-          "name": "Caqueret",
-          "prob": 1.0
-        },
-        {
-          "name": "Douvikas",
-          "prob": 1.0
-        }
-      ],
-      "homeOut": [
-        "Ngonge",
-        "Ciurria",
-        "Forson O.",
-        "Akinsanmiro",
-        "Antov"
-      ],
-      "awayOut": [
-        "Rodriguez Je.",
-        "Kean",
-        "Milla"
-      ]
-    },
-    {
       "home": "Frosinone",
-      "away": "Inter",
-      "kickoff_local": "2026-12-05T18:00",
-      "date": "2026-12-05",
-      "time": "18:00",
+      "away": "Lazio",
+      "kickoff_local": "2026-12-18T18:30",
+      "date": "2026-12-18",
+      "time": "18:30",
       "homeModule": "4-2-3-1",
-      "awayModule": "3-5-2",
+      "awayModule": "4-3-3",
       "source": "SOS Fanta",
       "homeXI": [
         {
@@ -248,12 +21,12 @@
           "prob": 0.95
         },
         {
-          "name": "Calvani",
+          "name": "Cittadini",
           "prob": 0.95
         },
         {
-          "name": "Monterisi",
-          "prob": 0.51
+          "name": "Calvani",
+          "prob": 0.6
         },
         {
           "name": "Bracaglia",
@@ -265,7 +38,7 @@
         },
         {
           "name": "Masini",
-          "prob": 0.6
+          "prob": 0.95
         },
         {
           "name": "Ghedjemis",
@@ -280,311 +53,11 @@
           "prob": 0.51
         },
         {
-          "name": "Bobcek",
-          "prob": 0.55
+          "name": "Raimondo",
+          "prob": 0.51
         }
       ],
       "awayXI": [
-        {
-          "name": "Provedel",
-          "prob": 0.95
-        },
-        {
-          "name": "Pavard",
-          "prob": 0.95
-        },
-        {
-          "name": "Akanji",
-          "prob": 0.95
-        },
-        {
-          "name": "Carlos Augusto",
-          "prob": 0.95
-        },
-        {
-          "name": "Spence",
-          "prob": 0.55
-        },
-        {
-          "name": "Barella",
-          "prob": 0.95
-        },
-        {
-          "name": "Zielinski",
-          "prob": 0.51
-        },
-        {
-          "name": "Sucic P.",
-          "prob": 0.51
-        },
-        {
-          "name": "Dimarco",
-          "prob": 0.95
-        },
-        {
-          "name": "Thuram",
-          "prob": 0.95
-        },
-        {
-          "name": "Martinez L.",
-          "prob": 0.6
-        }
-      ],
-      "homeOut": [
-        "Kone B.",
-        "Gelli F.",
-        "Lolic",
-        "Birligea",
-        "Kvernadze"
-      ],
-      "awayOut": [
-        "Bastoni",
-        "Bisseck",
-        "Calhanoglu"
-      ]
-    },
-    {
-      "home": "Napoli",
-      "away": "Lecce",
-      "kickoff_local": "2026-12-05T20:45",
-      "date": "2026-12-05",
-      "time": "20:45",
-      "homeModule": "4-3-3",
-      "awayModule": "4-3-3",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Milinkovic-Savic V.",
-          "prob": 0.95
-        },
-        {
-          "name": "Di Lorenzo",
-          "prob": 0.51
-        },
-        {
-          "name": "Beukema",
-          "prob": 0.95
-        },
-        {
-          "name": "Rrahmani",
-          "prob": 0.95
-        },
-        {
-          "name": "Spinazzola",
-          "prob": 0.55
-        },
-        {
-          "name": "Zambo Anguissa",
-          "prob": 0.51
-        },
-        {
-          "name": "Gilmour",
-          "prob": 0.95
-        },
-        {
-          "name": "Mctominay",
-          "prob": 0.95
-        },
-        {
-          "name": "Politano",
-          "prob": 0.7
-        },
-        {
-          "name": "Hojlund",
-          "prob": 0.95
-        },
-        {
-          "name": "Lang",
-          "prob": 0.95
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Falcone",
-          "prob": 0.95
-        },
-        {
-          "name": "Dembelè A.",
-          "prob": 0.95
-        },
-        {
-          "name": "Gaspar K.",
-          "prob": 0.95
-        },
-        {
-          "name": "Siebert",
-          "prob": 0.95
-        },
-        {
-          "name": "Gallo",
-          "prob": 0.95
-        },
-        {
-          "name": "Coulibaly L.",
-          "prob": 0.95
-        },
-        {
-          "name": "Ngom",
-          "prob": 0.95
-        },
-        {
-          "name": "Berisha M.",
-          "prob": 0.95
-        },
-        {
-          "name": "N'Dri",
-          "prob": 0.95
-        },
-        {
-          "name": "Geubbels",
-          "prob": 0.55
-        },
-        {
-          "name": "Monteiro J.",
-          "prob": 0.55
-        }
-      ],
-      "homeOut": [
-        "Lobotka",
-        "Buongiorno",
-        "Vergara",
-        "De Bruyne",
-        "Meret",
-        "Santos A."
-      ],
-      "awayOut": [
-        "Laerke",
-        "Penev",
-        "Ilic",
-        "Pierotti",
-        "Kaba",
-        "Tiago Gabriel",
-        "Veiga D.",
-        "Gandelman"
-      ]
-    },
-    {
-      "home": "Genoa",
-      "away": "Torino",
-      "kickoff_local": "2026-12-06T12:30",
-      "date": "2026-12-06",
-      "time": "12:30",
-      "homeModule": "3-4-2-1",
-      "awayModule": "4-4-2",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Bijlow",
-          "prob": 0.95
-        },
-        {
-          "name": "Marcandalli",
-          "prob": 0.95
-        },
-        {
-          "name": "Otoa",
-          "prob": 0.95
-        },
-        {
-          "name": "Vasquez",
-          "prob": 0.95
-        },
-        {
-          "name": "Ehizibue",
-          "prob": 0.95
-        },
-        {
-          "name": "Traorè Hj.",
-          "prob": 0.95
-        },
-        {
-          "name": "Frendrup",
-          "prob": 0.95
-        },
-        {
-          "name": "Ellertsson",
-          "prob": 0.95
-        },
-        {
-          "name": "Messias",
-          "prob": 0.55
-        },
-        {
-          "name": "El Shaarawy",
-          "prob": 0.55
-        },
-        {
-          "name": "Osmajic",
-          "prob": 0.95
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Perri",
-          "prob": 0.95
-        },
-        {
-          "name": "Belghali",
-          "prob": 0.51
-        },
-        {
-          "name": "Comuzzo",
-          "prob": 0.95
-        },
-        {
-          "name": "Coco",
-          "prob": 0.95
-        },
-        {
-          "name": "Gineitis",
-          "prob": 0.95
-        },
-        {
-          "name": "Vlasic",
-          "prob": 0.95
-        },
-        {
-          "name": "Mandragora",
-          "prob": 0.95
-        },
-        {
-          "name": "Casadei",
-          "prob": 0.51
-        },
-        {
-          "name": "Fortini",
-          "prob": 0.51
-        },
-        {
-          "name": "Adams C.",
-          "prob": 0.95
-        },
-        {
-          "name": "Simeone",
-          "prob": 0.95
-        }
-      ],
-      "homeOut": [
-        "Robinho Junior",
-        "Colombo",
-        "Ostigard"
-      ],
-      "awayOut": [
-        "Rodriguez R.",
-        "Ismajli",
-        "Cacciamani"
-      ]
-    },
-    {
-      "home": "Lazio",
-      "away": "Atalanta",
-      "kickoff_local": "2026-12-06T15:00",
-      "date": "2026-12-06",
-      "time": "15:00",
-      "homeModule": "4-3-3",
-      "awayModule": "4-2-3-1",
-      "source": "SOS Fanta",
-      "homeXI": [
         {
           "name": "Mandas",
           "prob": 0.95
@@ -602,8 +75,8 @@
           "prob": 0.95
         },
         {
-          "name": "Pedraza",
-          "prob": 0.95
+          "name": "Tavares N.",
+          "prob": 0.55
         },
         {
           "name": "Frattesi",
@@ -614,8 +87,8 @@
           "prob": 0.95
         },
         {
-          "name": "Dele-Bashiru",
-          "prob": 0.95
+          "name": "Taylor K.",
+          "prob": 0.51
         },
         {
           "name": "Isaksen",
@@ -623,241 +96,195 @@
         },
         {
           "name": "Noslin",
-          "prob": 0.6
+          "prob": 0.95
         },
         {
           "name": "Zaccagni",
-          "prob": 0.95
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Sportiello",
-          "prob": 0.95
-        },
-        {
-          "name": "Bellanova",
-          "prob": 0.95
-        },
-        {
-          "name": "Scalvini",
-          "prob": 0.95
-        },
-        {
-          "name": "Kristensen T.",
-          "prob": 0.55
-        },
-        {
-          "name": "Zappacosta",
-          "prob": 0.95
-        },
-        {
-          "name": "Kessiè",
-          "prob": 0.95
-        },
-        {
-          "name": "Ederson D.S.",
-          "prob": 0.95
-        },
-        {
-          "name": "Elmas",
           "prob": 0.51
-        },
-        {
-          "name": "De Ketelaere",
-          "prob": 0.95
-        },
-        {
-          "name": "Zalewski",
-          "prob": 0.51
-        },
-        {
-          "name": "Krstovic",
-          "prob": 0.95
         }
       ],
       "homeOut": [
+        "Kone B.",
+        "Gelli F.",
+        "Lolic",
+        "Birligea",
+        "Monterisi"
+      ],
+      "awayOut": [
         "Sutalo J.",
-        "Marusic"
-      ],
-      "awayOut": [
-        "Carnesecchi",
-        "Hien",
-        "Raspadori"
+        "Pedraza"
       ]
     },
     {
-      "home": "Juventus",
-      "away": "Udinese",
-      "kickoff_local": "2026-12-06T18:00",
-      "date": "2026-12-06",
-      "time": "18:00",
-      "homeModule": "4-2-3-1",
-      "awayModule": "3-4-2-1",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Vicario",
-          "prob": 0.95
-        },
-        {
-          "name": "Kalulu",
-          "prob": 0.95
-        },
-        {
-          "name": "Bremer",
-          "prob": 0.95
-        },
-        {
-          "name": "Lucumì",
-          "prob": 0.95
-        },
-        {
-          "name": "Cambiaso",
-          "prob": 0.51
-        },
-        {
-          "name": "Sarr P.",
-          "prob": 0.51
-        },
-        {
-          "name": "Koopmeiners",
-          "prob": 0.51
-        },
-        {
-          "name": "Conceicao",
-          "prob": 0.51
-        },
-        {
-          "name": "Mckennie",
-          "prob": 0.95
-        },
-        {
-          "name": "Alajbegovic",
-          "prob": 0.51
-        },
-        {
-          "name": "Woltemade",
-          "prob": 0.95
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Okoye",
-          "prob": 0.95
-        },
-        {
-          "name": "Abankwah",
-          "prob": 0.95
-        },
-        {
-          "name": "Kabasele",
-          "prob": 0.95
-        },
-        {
-          "name": "Solet",
-          "prob": 0.95
-        },
-        {
-          "name": "Vojvoda",
-          "prob": 0.55
-        },
-        {
-          "name": "Zarraga",
-          "prob": 0.95
-        },
-        {
-          "name": "Karlstrom",
-          "prob": 0.95
-        },
-        {
-          "name": "Kamara H.",
-          "prob": 0.95
-        },
-        {
-          "name": "Lovric",
-          "prob": 0.95
-        },
-        {
-          "name": "Ekkelenkamp",
-          "prob": 0.95
-        },
-        {
-          "name": "Zaniolo",
-          "prob": 0.95
-        }
-      ],
-      "homeOut": [
-        "Thuram K.",
-        "Milik",
-        "Locatelli",
-        "Grabara",
-        "Yildiz",
-        "Kolo Muani",
-        "Cabal"
-      ],
-      "awayOut": [
-        "Gueye",
-        "Bertola",
-        "Ebosse",
-        "Davis K.",
-        "Piotrowski",
-        "Zanoli"
-      ]
-    },
-    {
-      "home": "Milan",
-      "away": "Parma",
-      "kickoff_local": "2026-12-06T20:45",
-      "date": "2026-12-06",
+      "home": "Lecce",
+      "away": "Inter",
+      "kickoff_local": "2026-12-18T20:45",
+      "date": "2026-12-18",
       "time": "20:45",
-      "homeModule": "3-4-2-1",
+      "homeModule": "4-3-3",
       "awayModule": "3-5-2",
       "source": "SOS Fanta",
       "homeXI": [
         {
-          "name": "Maignan",
+          "name": "Falcone",
           "prob": 0.95
         },
         {
-          "name": "Tomori",
+          "name": "Veiga D.",
           "prob": 0.95
         },
         {
-          "name": "De Winter",
-          "prob": 0.95
-        },
-        {
-          "name": "Diawara S.",
-          "prob": 0.55
-        },
-        {
-          "name": "Hutchinson",
-          "prob": 0.95
-        },
-        {
-          "name": "Musah",
-          "prob": 0.95
-        },
-        {
-          "name": "Jashari",
+          "name": "Siebert",
           "prob": 0.51
         },
         {
-          "name": "Moreira",
+          "name": "Tiago Gabriel",
           "prob": 0.95
         },
         {
-          "name": "Rabiot",
+          "name": "Gallo",
           "prob": 0.95
         },
         {
-          "name": "Pulisic",
+          "name": "Coulibaly L.",
           "prob": 0.95
         },
         {
-          "name": "Ramos G.",
+          "name": "Ngom",
+          "prob": 0.95
+        },
+        {
+          "name": "Maleh",
+          "prob": 0.95
+        },
+        {
+          "name": "N'Dri",
+          "prob": 0.95
+        },
+        {
+          "name": "Geubbels",
+          "prob": 0.55
+        },
+        {
+          "name": "Monteiro J.",
+          "prob": 0.51
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Martinez Jo.",
+          "prob": 0.55
+        },
+        {
+          "name": "Pavard",
+          "prob": 0.51
+        },
+        {
+          "name": "Stones",
+          "prob": 0.51
+        },
+        {
+          "name": "Akanji",
+          "prob": 0.95
+        },
+        {
+          "name": "Spence",
+          "prob": 0.95
+        },
+        {
+          "name": "Barella",
+          "prob": 0.95
+        },
+        {
+          "name": "Sucic P.",
+          "prob": 0.95
+        },
+        {
+          "name": "Mkhitaryan",
+          "prob": 0.51
+        },
+        {
+          "name": "Dimarco",
+          "prob": 0.95
+        },
+        {
+          "name": "Esposito F.P.",
           "prob": 0.6
+        },
+        {
+          "name": "Martinez L.",
+          "prob": 0.95
+        }
+      ],
+      "homeOut": [
+        "Gandelman",
+        "Berisha M.",
+        "Laerke",
+        "Penev",
+        "Ilic",
+        "Pierotti",
+        "Kaba"
+      ],
+      "awayOut": [
+        "Calhanoglu",
+        "Carlos Augusto",
+        "Zielinski",
+        "Diouf"
+      ]
+    },
+    {
+      "home": "Sassuolo",
+      "away": "Parma",
+      "kickoff_local": "2026-12-19T15:00",
+      "date": "2026-12-19",
+      "time": "15:00",
+      "homeModule": "4-3-3",
+      "awayModule": "3-5-2",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Muric",
+          "prob": 0.95
+        },
+        {
+          "name": "Van Der Brempt",
+          "prob": 0.95
+        },
+        {
+          "name": "Idzes",
+          "prob": 0.95
+        },
+        {
+          "name": "Caleta-Car",
+          "prob": 0.95
+        },
+        {
+          "name": "Obrador",
+          "prob": 0.51
+        },
+        {
+          "name": "Thorstvedt",
+          "prob": 0.95
+        },
+        {
+          "name": "Matic",
+          "prob": 0.95
+        },
+        {
+          "name": "Sulemana I.",
+          "prob": 0.55
+        },
+        {
+          "name": "Berardi",
+          "prob": 0.95
+        },
+        {
+          "name": "Esposito Se.",
+          "prob": 0.55
+        },
+        {
+          "name": "Laurientè",
+          "prob": 0.95
         }
       ],
       "awayXI": [
@@ -875,11 +302,11 @@
         },
         {
           "name": "Ndiaye",
-          "prob": 0.55
+          "prob": 0.95
         },
         {
-          "name": "Cremaschi",
-          "prob": 0.95
+          "name": "Almqvist",
+          "prob": 0.55
         },
         {
           "name": "Keita M.",
@@ -887,19 +314,19 @@
         },
         {
           "name": "Nicolussi Caviglia",
-          "prob": 0.55
-        },
-        {
-          "name": "Fabbian",
           "prob": 0.95
         },
         {
-          "name": "Valeri",
+          "name": "Bernabè",
           "prob": 0.55
         },
         {
-          "name": "Tourè E.",
-          "prob": 0.55
+          "name": "Valeri",
+          "prob": 0.95
+        },
+        {
+          "name": "Frigan",
+          "prob": 0.51
         },
         {
           "name": "Elphege",
@@ -907,148 +334,265 @@
         }
       ],
       "homeOut": [
-        "Loftus-Cheek",
-        "Saelemaekers",
-        "Terracciano",
-        "Gabbia",
-        "Chukwueze",
-        "Gila"
+        "Konè I.",
+        "Adzic",
+        "Boloca",
+        "Turati",
+        "Leysen F.",
+        "Russo A."
       ],
       "awayOut": [
         "Valenti",
         "De Martis",
-        "Britschgi"
+        "Fabbian",
+        "Diego Carlos"
       ]
     },
     {
-      "home": "Venezia",
-      "away": "Sassuolo",
-      "kickoff_local": "2026-12-07T18:30",
-      "date": "2026-12-07",
-      "time": "18:30",
-      "homeModule": "3-5-2",
-      "awayModule": "4-3-3",
+      "home": "Milan",
+      "away": "Como",
+      "kickoff_local": "2026-12-19T18:00",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "homeModule": "3-4-2-1",
+      "awayModule": "4-2-3-1",
       "source": "SOS Fanta",
       "homeXI": [
         {
-          "name": "Stankovic F.",
+          "name": "Maignan",
           "prob": 0.95
         },
         {
-          "name": "Halhal",
+          "name": "Gila",
           "prob": 0.95
         },
         {
-          "name": "Bella-Kotchap",
+          "name": "De Winter",
           "prob": 0.95
         },
         {
-          "name": "Juan Jesus",
+          "name": "Pavlovic",
           "prob": 0.95
         },
         {
-          "name": "Hainaut",
-          "prob": 0.95
-        },
-        {
-          "name": "Perez K.",
-          "prob": 0.95
-        },
-        {
-          "name": "Sohm",
-          "prob": 0.95
-        },
-        {
-          "name": "Busio",
+          "name": "Tomori",
           "prob": 0.55
         },
         {
-          "name": "Mazzocchi",
-          "prob": 0.51
+          "name": "Musah",
+          "prob": 0.95
         },
         {
-          "name": "Yeboah J.",
-          "prob": 0.51
+          "name": "Modric",
+          "prob": 0.95
         },
         {
-          "name": "Adams A.",
+          "name": "Moreira",
+          "prob": 0.95
+        },
+        {
+          "name": "Hutchinson",
+          "prob": 0.6
+        },
+        {
+          "name": "Pulisic",
+          "prob": 0.95
+        },
+        {
+          "name": "Ramos G.",
           "prob": 0.95
         }
       ],
       "awayXI": [
         {
-          "name": "Muric",
+          "name": "Butez",
+          "prob": 0.6
+        },
+        {
+          "name": "Chalobah T.",
           "prob": 0.95
         },
         {
-          "name": "Walukiewicz",
-          "prob": 0.95
-        },
-        {
-          "name": "Idzes",
-          "prob": 0.95
-        },
-        {
-          "name": "Caleta-Car",
-          "prob": 0.55
-        },
-        {
-          "name": "Doig",
-          "prob": 0.55
-        },
-        {
-          "name": "Thorstvedt",
-          "prob": 0.95
-        },
-        {
-          "name": "Matic",
-          "prob": 0.95
-        },
-        {
-          "name": "Bakola",
+          "name": "Kempf",
           "prob": 0.51
         },
         {
-          "name": "Berardi",
+          "name": "Ramon",
           "prob": 0.95
         },
         {
-          "name": "Esposito Se.",
-          "prob": 0.55
+          "name": "Valle",
+          "prob": 0.51
         },
         {
-          "name": "Laurientè",
+          "name": "Da Cunha",
+          "prob": 0.95
+        },
+        {
+          "name": "Perrone",
+          "prob": 0.95
+        },
+        {
+          "name": "Diao",
+          "prob": 0.51
+        },
+        {
+          "name": "Paz N.",
+          "prob": 0.95
+        },
+        {
+          "name": "Baturina",
+          "prob": 0.51
+        },
+        {
+          "name": "Douvikas",
           "prob": 0.95
         }
       ],
       "homeOut": [
-        "Correia T.",
-        "Pozzi",
-        "Duncan",
-        "Moreno M."
+        "Saelemaekers",
+        "Terracciano",
+        "Gabbia",
+        "Chukwueze",
+        "Rabiot",
+        "Estupinan"
       ],
       "awayOut": [
-        "Boloca",
-        "Leysen F.",
-        "Russo A.",
-        "Konè I.",
-        "Adzic",
-        "Turati"
+        "Rodriguez Je.",
+        "Kean",
+        "Addai"
+      ]
+    },
+    {
+      "home": "Roma",
+      "away": "Juventus",
+      "kickoff_local": "2026-12-19T20:45",
+      "date": "2026-12-19",
+      "time": "20:45",
+      "homeModule": "3-4-2-1",
+      "awayModule": "3-4-2-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Svilar",
+          "prob": 0.95
+        },
+        {
+          "name": "Balerdi",
+          "prob": 0.95
+        },
+        {
+          "name": "Ndicka",
+          "prob": 0.95
+        },
+        {
+          "name": "Hermoso",
+          "prob": 0.95
+        },
+        {
+          "name": "Ghilardi",
+          "prob": 0.6
+        },
+        {
+          "name": "Cristante",
+          "prob": 0.95
+        },
+        {
+          "name": "Konè M.",
+          "prob": 0.51
+        },
+        {
+          "name": "Lulli",
+          "prob": 0.95
+        },
+        {
+          "name": "Soulè",
+          "prob": 0.95
+        },
+        {
+          "name": "Dybala",
+          "prob": 0.51
+        },
+        {
+          "name": "Malen",
+          "prob": 0.95
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Vicario",
+          "prob": 0.95
+        },
+        {
+          "name": "Kalulu",
+          "prob": 0.95
+        },
+        {
+          "name": "Bremer",
+          "prob": 0.95
+        },
+        {
+          "name": "Lucumì",
+          "prob": 0.55
+        },
+        {
+          "name": "Celik",
+          "prob": 0.95
+        },
+        {
+          "name": "Koopmeiners",
+          "prob": 0.95
+        },
+        {
+          "name": "Mckennie",
+          "prob": 0.95
+        },
+        {
+          "name": "Cambiaso",
+          "prob": 0.95
+        },
+        {
+          "name": "Alajbegovic",
+          "prob": 0.51
+        },
+        {
+          "name": "Kolo Muani",
+          "prob": 0.51
+        },
+        {
+          "name": "Woltemade",
+          "prob": 0.95
+        }
+      ],
+      "homeOut": [
+        "Pellegrini Lo.",
+        "Vasquez D.",
+        "Wesley",
+        "Mancini",
+        "Molina N."
+      ],
+      "awayOut": [
+        "Thuram K.",
+        "Milik",
+        "Locatelli",
+        "Grabara",
+        "Cabal",
+        "Pinsoglio"
       ]
     },
     {
       "home": "Fiorentina",
-      "away": "Cagliari",
-      "kickoff_local": "2026-12-07T20:45",
-      "date": "2026-12-07",
-      "time": "20:45",
-      "homeModule": "4-3-3",
-      "awayModule": "4-3-2-1",
+      "away": "Bologna",
+      "kickoff_local": "2026-12-20T12:30",
+      "date": "2026-12-20",
+      "time": "12:30",
+      "homeModule": "4-3-2-1",
+      "awayModule": "3-4-3",
       "source": "SOS Fanta",
       "homeXI": [
         {
-          "name": "Christensen O.",
-          "prob": 0.51
+          "name": "De Gea",
+          "prob": 0.95
         },
         {
           "name": "Jimenez A.",
@@ -1072,23 +616,137 @@
         },
         {
           "name": "Oulai",
-          "prob": 0.51
+          "prob": 0.95
         },
         {
-          "name": "Goncalves P.",
-          "prob": 0.51
+          "name": "Atta",
+          "prob": 0.55
         },
         {
           "name": "Mastantuono",
           "prob": 0.95
         },
         {
+          "name": "Goncalves P.",
+          "prob": 0.51
+        },
+        {
           "name": "Pellegrino M.",
+          "prob": 0.95
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Skorupski",
+          "prob": 0.95
+        },
+        {
+          "name": "Darmian",
+          "prob": 0.95
+        },
+        {
+          "name": "Casale",
+          "prob": 0.95
+        },
+        {
+          "name": "Theate",
+          "prob": 0.95
+        },
+        {
+          "name": "Zortea",
+          "prob": 0.95
+        },
+        {
+          "name": "Moro N.",
+          "prob": 0.95
+        },
+        {
+          "name": "Libra",
+          "prob": 0.51
+        },
+        {
+          "name": "Miranda J.",
+          "prob": 0.51
+        },
+        {
+          "name": "Bernardeschi",
+          "prob": 0.51
+        },
+        {
+          "name": "Odgaard",
+          "prob": 0.55
+        },
+        {
+          "name": "Cambiaghi",
+          "prob": 0.95
+        }
+      ],
+      "homeOut": [
+        "Parisi",
+        "Pongracic",
+        "Valdepenas"
+      ],
+      "awayOut": [
+        "Enem",
+        "Holm",
+        "Pobega",
+        "Ferguson",
+        "Orsolini"
+      ]
+    },
+    {
+      "home": "Torino",
+      "away": "Cagliari",
+      "kickoff_local": "2026-12-20T15:00",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "homeModule": "3-5-2",
+      "awayModule": "4-3-2-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Perri",
+          "prob": 0.55
+        },
+        {
+          "name": "Coco",
+          "prob": 0.95
+        },
+        {
+          "name": "Ismajli",
+          "prob": 0.95
+        },
+        {
+          "name": "Comert",
+          "prob": 0.95
+        },
+        {
+          "name": "Patterson",
+          "prob": 0.51
+        },
+        {
+          "name": "Braganca",
           "prob": 0.6
         },
         {
-          "name": "Njie",
+          "name": "Mandragora",
           "prob": 0.95
+        },
+        {
+          "name": "Casadei",
+          "prob": 0.55
+        },
+        {
+          "name": "Gineitis",
+          "prob": 0.95
+        },
+        {
+          "name": "Adams C.",
+          "prob": 0.95
+        },
+        {
+          "name": "Simeone",
+          "prob": 0.55
         }
       ],
       "awayXI": [
@@ -1125,28 +783,373 @@
           "prob": 0.95
         },
         {
-          "name": "Fadera",
-          "prob": 0.55
+          "name": "Grandu",
+          "prob": 0.51
         },
         {
           "name": "Maldini",
           "prob": 0.95
         },
         {
-          "name": "Mendy P.",
-          "prob": 0.6
+          "name": "Nzola",
+          "prob": 0.51
         }
       ],
       "homeOut": [
-        "Parisi",
-        "Pongracic",
-        "Viery"
+        "Belghali",
+        "Comuzzo",
+        "Rodriguez R."
       ],
       "awayOut": [
         "Felici",
         "Liteta",
         "Mina",
+        "Mendy P.",
         "Kofler"
+      ]
+    },
+    {
+      "home": "Venezia",
+      "away": "Monza",
+      "kickoff_local": "2026-12-20T15:00",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "homeModule": "3-5-2",
+      "awayModule": "3-4-2-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Stankovic F.",
+          "prob": 0.95
+        },
+        {
+          "name": "Halhal",
+          "prob": 0.95
+        },
+        {
+          "name": "Bella-Kotchap",
+          "prob": 0.51
+        },
+        {
+          "name": "Juan Jesus",
+          "prob": 0.95
+        },
+        {
+          "name": "Hainaut",
+          "prob": 0.95
+        },
+        {
+          "name": "Perez K.",
+          "prob": 0.55
+        },
+        {
+          "name": "Sohm",
+          "prob": 0.51
+        },
+        {
+          "name": "Busio",
+          "prob": 0.95
+        },
+        {
+          "name": "Mazzocchi",
+          "prob": 0.6
+        },
+        {
+          "name": "Yeboah J.",
+          "prob": 0.51
+        },
+        {
+          "name": "Adams A.",
+          "prob": 0.51
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Thiam",
+          "prob": 0.6
+        },
+        {
+          "name": "Kouadio",
+          "prob": 0.95
+        },
+        {
+          "name": "Ziolkowski",
+          "prob": 0.95
+        },
+        {
+          "name": "Carboni A.",
+          "prob": 0.95
+        },
+        {
+          "name": "Tourè I.",
+          "prob": 0.95
+        },
+        {
+          "name": "Pessina",
+          "prob": 0.95
+        },
+        {
+          "name": "Colombo L.",
+          "prob": 0.95
+        },
+        {
+          "name": "Mangas",
+          "prob": 0.95
+        },
+        {
+          "name": "Mota",
+          "prob": 0.6
+        },
+        {
+          "name": "Robinson J.",
+          "prob": 0.6
+        },
+        {
+          "name": "Varela G.",
+          "prob": 0.95
+        }
+      ],
+      "homeOut": [
+        "Sverko",
+        "Pozzi",
+        "Franjic",
+        "Duncan",
+        "Grandi",
+        "Gomes"
+      ],
+      "awayOut": [
+        "Ngonge",
+        "Ciurria",
+        "Forson O.",
+        "Birindelli",
+        "Lucchesi"
+      ]
+    },
+    {
+      "home": "Genoa",
+      "away": "Udinese",
+      "kickoff_local": "2026-12-20T18:00",
+      "date": "2026-12-20",
+      "time": "18:00",
+      "homeModule": "3-4-2-1",
+      "awayModule": "3-4-2-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Bijlow",
+          "prob": 0.95
+        },
+        {
+          "name": "Ehizibue",
+          "prob": 0.95
+        },
+        {
+          "name": "Marcandalli",
+          "prob": 0.95
+        },
+        {
+          "name": "Vasquez",
+          "prob": 0.95
+        },
+        {
+          "name": "Ellertsson",
+          "prob": 0.95
+        },
+        {
+          "name": "Sow",
+          "prob": 0.55
+        },
+        {
+          "name": "Frendrup",
+          "prob": 0.95
+        },
+        {
+          "name": "Mitaj",
+          "prob": 0.51
+        },
+        {
+          "name": "Messias",
+          "prob": 0.95
+        },
+        {
+          "name": "Traorè Hj.",
+          "prob": 0.95
+        },
+        {
+          "name": "Osmajic",
+          "prob": 0.95
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Okoye",
+          "prob": 0.95
+        },
+        {
+          "name": "Abankwah",
+          "prob": 0.95
+        },
+        {
+          "name": "Alaba",
+          "prob": 0.95
+        },
+        {
+          "name": "Solet",
+          "prob": 0.95
+        },
+        {
+          "name": "Vojvoda",
+          "prob": 0.95
+        },
+        {
+          "name": "Lovric",
+          "prob": 0.95
+        },
+        {
+          "name": "Karlstrom",
+          "prob": 0.95
+        },
+        {
+          "name": "Kamara H.",
+          "prob": 0.95
+        },
+        {
+          "name": "Zaniolo",
+          "prob": 0.95
+        },
+        {
+          "name": "Ekkelenkamp",
+          "prob": 0.95
+        },
+        {
+          "name": "Bayo V.",
+          "prob": 0.51
+        }
+      ],
+      "homeOut": [
+        "Colombo",
+        "Ostigard",
+        "Robinho Junior"
+      ],
+      "awayOut": [
+        "Gueye",
+        "Davis K.",
+        "Zanoli"
+      ]
+    },
+    {
+      "home": "Atalanta",
+      "away": "Napoli",
+      "kickoff_local": "2026-12-20T20:45",
+      "date": "2026-12-20",
+      "time": "20:45",
+      "homeModule": "4-2-3-1",
+      "awayModule": "4-3-3",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Sportiello",
+          "prob": 0.95
+        },
+        {
+          "name": "Bellanova",
+          "prob": 0.95
+        },
+        {
+          "name": "Scalvini",
+          "prob": 0.95
+        },
+        {
+          "name": "Kristensen T.",
+          "prob": 0.95
+        },
+        {
+          "name": "Zappacosta",
+          "prob": 0.6
+        },
+        {
+          "name": "Pasalic",
+          "prob": 0.51
+        },
+        {
+          "name": "Ederson D.S.",
+          "prob": 0.51
+        },
+        {
+          "name": "Elmas",
+          "prob": 0.95
+        },
+        {
+          "name": "De Ketelaere",
+          "prob": 0.95
+        },
+        {
+          "name": "Zalewski",
+          "prob": 0.51
+        },
+        {
+          "name": "Krstovic",
+          "prob": 0.95
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Milinkovic-Savic V.",
+          "prob": 0.95
+        },
+        {
+          "name": "Di Lorenzo",
+          "prob": 0.95
+        },
+        {
+          "name": "Rrahmani",
+          "prob": 0.95
+        },
+        {
+          "name": "Badiashile",
+          "prob": 0.95
+        },
+        {
+          "name": "Olivera",
+          "prob": 0.51
+        },
+        {
+          "name": "Lobotka",
+          "prob": 0.95
+        },
+        {
+          "name": "Gilmour",
+          "prob": 0.95
+        },
+        {
+          "name": "Mctominay",
+          "prob": 0.95
+        },
+        {
+          "name": "Politano",
+          "prob": 0.95
+        },
+        {
+          "name": "Hojlund",
+          "prob": 0.95
+        },
+        {
+          "name": "Lang",
+          "prob": 0.55
+        }
+      ],
+      "homeOut": [
+        "Carnesecchi",
+        "Hien"
+      ],
+      "awayOut": [
+        "Buongiorno",
+        "Vergara",
+        "Meret",
+        "Neres",
+        "Beukema",
+        "De Bruyne",
+        "Giovane"
       ]
     }
   ]

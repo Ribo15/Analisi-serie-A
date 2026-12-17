@@ -1,5 +1,5 @@
 /* PronosticiRibo15.xlsx, Dropbox /Prono, 17 dicembre 2026.
- * Risultati lega G15, classifica, formazioni e pronostici congelati G16.
+ * Risultati lega G15, classifica e pronostici congelati G16.
  */
 (() => {
   'use strict';
@@ -148,17 +148,68 @@
     {"round":15,"date":"2026-12-14","team":"Juventus","opponent":"Monza","venue":"Casa","gf":1,"ga":2,"shots":13,"shotsAgainst":5,"sot":3,"sotAgainst":2,"possession":0.54,"yellow":1,"oppYellow":2,"red":0,"oppRed":0,"corners":3,"cornersAgainst":2,"win":0,"draw":0,"loss":1,"oppLevel":2},
     {"round":15,"date":"2026-12-14","team":"Monza","opponent":"Juventus","venue":"Trasferta","gf":2,"ga":1,"shots":5,"shotsAgainst":13,"sot":2,"sotAgainst":3,"possession":0.46,"yellow":2,"oppYellow":1,"red":0,"oppRed":0,"corners":2,"cornersAgainst":3,"win":1,"draw":0,"loss":0,"oppLevel":2}
   ];
-  const lineups = [
-    {"round":16,"date":"2026-12-18","time":"18:30","home":"Frosinone","away":"Lazio","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Palmisani","prob":0.95},{"name":"Oyono A.","prob":0.95},{"name":"Cittadini","prob":0.95},{"name":"Calvani","prob":0.6},{"name":"Bracaglia","prob":0.95},{"name":"Calò","prob":0.95},{"name":"Masini","prob":0.95},{"name":"Ghedjemis","prob":0.95},{"name":"Schmid","prob":0.95},{"name":"Zerbin","prob":0.51},{"name":"Raimondo","prob":0.51}],"awayXI":[{"name":"Mandas","prob":0.95},{"name":"Floriani Mussolini","prob":0.95},{"name":"Doekhi","prob":0.51},{"name":"Provstgaard","prob":0.95},{"name":"Tavares N.","prob":0.55},{"name":"Frattesi","prob":0.95},{"name":"Belahyane","prob":0.95},{"name":"Taylor K.","prob":0.51},{"name":"Isaksen","prob":0.95},{"name":"Noslin","prob":0.95},{"name":"Zaccagni","prob":0.51}],"homeOut":["Kone B.","Gelli F.","Lolic","Birligea","Monterisi"],"awayOut":["Sutalo J.","Pedraza"],"homeModule":"4-2-3-1","awayModule":"4-3-3"},
-    {"round":16,"date":"2026-12-18","time":"20:45","home":"Lecce","away":"Inter","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Falcone","prob":0.95},{"name":"Veiga D.","prob":0.95},{"name":"Siebert","prob":0.51},{"name":"Tiago Gabriel","prob":0.95},{"name":"Gallo","prob":0.95},{"name":"Coulibaly L.","prob":0.95},{"name":"Ngom","prob":0.95},{"name":"Maleh","prob":0.95},{"name":"N'Dri","prob":0.95},{"name":"Geubbels","prob":0.55},{"name":"Monteiro J.","prob":0.51}],"awayXI":[{"name":"Martinez Jo.","prob":0.55},{"name":"Pavard","prob":0.51},{"name":"Stones","prob":0.51},{"name":"Akanji","prob":0.95},{"name":"Spence","prob":0.95},{"name":"Barella","prob":0.95},{"name":"Sucic P.","prob":0.95},{"name":"Mkhitaryan","prob":0.51},{"name":"Dimarco","prob":0.95},{"name":"Esposito F.P.","prob":0.6},{"name":"Martinez L.","prob":0.95}],"homeOut":["Gandelman","Berisha M.","Laerke","Penev","Ilic","Pierotti","Kaba"],"awayOut":["Calhanoglu","Carlos Augusto","Zielinski"],"homeModule":"4-3-3","awayModule":"3-5-2"},
-    {"round":16,"date":"2026-12-19","time":"15:00","home":"Sassuolo","away":"Parma","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Muric","prob":0.95},{"name":"Van Der Brempt","prob":0.95},{"name":"Idzes","prob":0.95},{"name":"Caleta-Car","prob":0.95},{"name":"Obrador","prob":0.51},{"name":"Thorstvedt","prob":0.95},{"name":"Matic","prob":0.95},{"name":"Sulemana I.","prob":0.55},{"name":"Berardi","prob":0.95},{"name":"Esposito Se.","prob":0.55},{"name":"Laurientè","prob":0.95}],"awayXI":[{"name":"Daffara","prob":0.95},{"name":"Delprato","prob":0.95},{"name":"Troilo","prob":0.95},{"name":"Ndiaye","prob":0.95},{"name":"Almqvist","prob":0.55},{"name":"Keita M.","prob":0.95},{"name":"Nicolussi Caviglia","prob":0.95},{"name":"Bernabè","prob":0.55},{"name":"Valeri","prob":0.95},{"name":"Frigan","prob":0.51},{"name":"Elphege","prob":0.95}],"homeOut":["Konè I.","Adzic","Boloca","Turati","Leysen F.","Russo A."],"awayOut":["Valenti","De Martis","Fabbian","Diego Carlos"],"homeModule":"4-3-3","awayModule":"3-5-2"},
-    {"round":16,"date":"2026-12-19","time":"18:00","home":"Milan","away":"Como","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Maignan","prob":0.95},{"name":"Gila","prob":0.95},{"name":"De Winter","prob":0.95},{"name":"Pavlovic","prob":0.95},{"name":"Tomori","prob":0.55},{"name":"Musah","prob":0.95},{"name":"Modric","prob":0.95},{"name":"Moreira","prob":0.95},{"name":"Hutchinson","prob":0.6},{"name":"Pulisic","prob":0.95},{"name":"Ramos G.","prob":0.95}],"awayXI":[{"name":"Butez","prob":0.6},{"name":"Chalobah T.","prob":0.95},{"name":"Kempf","prob":0.51},{"name":"Ramon","prob":0.95},{"name":"Valle","prob":0.51},{"name":"Da Cunha","prob":0.95},{"name":"Perrone","prob":0.95},{"name":"Diao","prob":0.51},{"name":"Paz N.","prob":0.95},{"name":"Baturina","prob":0.51},{"name":"Douvikas","prob":0.95}],"homeOut":["Saelemaekers","Terracciano","Gabbia","Chukwueze","Rabiot","Estupinan"],"awayOut":["Rodriguez Je.","Kean","Addai"],"homeModule":"3-4-2-1","awayModule":"4-2-3-1"},
-    {"round":16,"date":"2026-12-19","time":"20:45","home":"Roma","away":"Juventus","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Svilar","prob":0.95},{"name":"Balerdi","prob":0.95},{"name":"Ndicka","prob":0.95},{"name":"Hermoso","prob":0.95},{"name":"Ghilardi","prob":0.6},{"name":"Cristante","prob":0.95},{"name":"Konè M.","prob":0.51},{"name":"Lulli","prob":0.95},{"name":"Soulè","prob":0.95},{"name":"Dybala","prob":0.51},{"name":"Malen","prob":0.95}],"awayXI":[{"name":"Vicario","prob":0.95},{"name":"Kalulu","prob":0.95},{"name":"Bremer","prob":0.95},{"name":"Lucumì","prob":0.55},{"name":"Celik","prob":0.95},{"name":"Koopmeiners","prob":0.95},{"name":"Mckennie","prob":0.95},{"name":"Cambiaso","prob":0.95},{"name":"Alajbegovic","prob":0.51},{"name":"Kolo Muani","prob":0.51},{"name":"Woltemade","prob":0.95}],"homeOut":["Pellegrini Lo.","Vasquez D.","Wesley","Mancini","Molina N."],"awayOut":["Thuram K.","Milik","Locatelli","Grabara","Cabal","Pinsoglio"],"homeModule":"3-4-2-1","awayModule":"3-4-2-1"},
-    {"round":16,"date":"2026-12-20","time":"12:30","home":"Fiorentina","away":"Bologna","source":"Excel","status":"UPCOMING","homeXI":[{"name":"De Gea","prob":0.95},{"name":"Jimenez A.","prob":0.95},{"name":"Dragusin","prob":0.95},{"name":"Ranieri L.","prob":0.95},{"name":"Joao Mario","prob":0.51},{"name":"Ndour","prob":0.95},{"name":"Oulai","prob":0.95},{"name":"Atta","prob":0.55},{"name":"Mastantuono","prob":0.95},{"name":"Goncalves P.","prob":0.51},{"name":"Pellegrino M.","prob":0.95}],"awayXI":[{"name":"Skorupski","prob":0.95},{"name":"Darmian","prob":0.95},{"name":"Casale","prob":0.95},{"name":"Theate","prob":0.95},{"name":"Zortea","prob":0.95},{"name":"Moro N.","prob":0.95},{"name":"Libra","prob":0.51},{"name":"Miranda J.","prob":0.51},{"name":"Bernardeschi","prob":0.51},{"name":"Odgaard","prob":0.55},{"name":"Cambiaghi","prob":0.95}],"homeOut":["Parisi","Pongracic","Valdepenas"],"awayOut":["Enem","Holm","Pobega","Ferguson","Orsolini"],"homeModule":"4-3-2-1","awayModule":"3-4-3"},
-    {"round":16,"date":"2026-12-20","time":"15:00","home":"Torino","away":"Cagliari","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Perri","prob":0.55},{"name":"Coco","prob":0.95},{"name":"Ismajli","prob":0.95},{"name":"Comert","prob":0.95},{"name":"Patterson","prob":0.51},{"name":"Braganca","prob":0.6},{"name":"Mandragora","prob":0.95},{"name":"Casadei","prob":0.55},{"name":"Gineitis","prob":0.95},{"name":"Adams C.","prob":0.95},{"name":"Simeone","prob":0.55}],"awayXI":[{"name":"Caprile","prob":0.95},{"name":"Zè Pedro","prob":0.95},{"name":"Deiola","prob":0.95},{"name":"Rodriguez Ju.","prob":0.95},{"name":"Obert","prob":0.95},{"name":"Romano","prob":0.95},{"name":"Winks","prob":0.95},{"name":"Adopo","prob":0.95},{"name":"Grandu","prob":0.51},{"name":"Maldini","prob":0.95},{"name":"Nzola","prob":0.51}],"homeOut":["Belghali","Comuzzo","Rodriguez R."],"awayOut":["Felici","Liteta","Mina","Mendy P.","Kofler"],"homeModule":"3-5-2","awayModule":"4-3-2-1"},
-    {"round":16,"date":"2026-12-20","time":"15:00","home":"Venezia","away":"Monza","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Stankovic F.","prob":0.95},{"name":"Halhal","prob":0.95},{"name":"Bella-Kotchap","prob":0.51},{"name":"Juan Jesus","prob":0.95},{"name":"Hainaut","prob":0.95},{"name":"Perez K.","prob":0.55},{"name":"Sohm","prob":0.51},{"name":"Busio","prob":0.95},{"name":"Mazzocchi","prob":0.6},{"name":"Yeboah J.","prob":0.51},{"name":"Adams A.","prob":0.51}],"awayXI":[{"name":"Thiam","prob":0.6},{"name":"Kouadio","prob":0.95},{"name":"Ziolkowski","prob":0.95},{"name":"Carboni A.","prob":0.95},{"name":"Tourè I.","prob":0.95},{"name":"Pessina","prob":0.95},{"name":"Colombo L.","prob":0.95},{"name":"Mangas","prob":0.95},{"name":"Mota","prob":0.6},{"name":"Robinson J.","prob":0.6},{"name":"Varela G.","prob":0.95}],"homeOut":["Sverko","Pozzi","Franjic","Duncan","Grandi","Gomes"],"awayOut":["Ngonge","Ciurria","Forson O.","Birindelli","Lucchesi"],"homeModule":"3-5-2","awayModule":"3-4-2-1"},
-    {"round":16,"date":"2026-12-20","time":"18:00","home":"Genoa","away":"Udinese","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Bijlow","prob":0.95},{"name":"Ehizibue","prob":0.95},{"name":"Marcandalli","prob":0.95},{"name":"Vasquez","prob":0.95},{"name":"Ellertsson","prob":0.95},{"name":"Sow","prob":0.55},{"name":"Frendrup","prob":0.95},{"name":"Mitaj","prob":0.51},{"name":"Messias","prob":0.95},{"name":"Traorè Hj.","prob":0.95},{"name":"Osmajic","prob":0.95}],"awayXI":[{"name":"Okoye","prob":0.95},{"name":"Abankwah","prob":0.95},{"name":"Alaba","prob":0.95},{"name":"Solet","prob":0.95},{"name":"Vojvoda","prob":0.95},{"name":"Lovric","prob":0.95},{"name":"Karlstrom","prob":0.95},{"name":"Kamara H.","prob":0.95},{"name":"Zaniolo","prob":0.95},{"name":"Ekkelenkamp","prob":0.95},{"name":"Bayo V.","prob":0.51}],"homeOut":["Colombo","Ostigard","Robinho Junior"],"awayOut":["Gueye","Davis K.","Zanoli"],"homeModule":"3-4-2-1","awayModule":"3-4-2-1"},
-    {"round":16,"date":"2026-12-20","time":"20:45","home":"Atalanta","away":"Napoli","source":"Excel","status":"UPCOMING","homeXI":[{"name":"Sportiello","prob":0.95},{"name":"Bellanova","prob":0.95},{"name":"Scalvini","prob":0.95},{"name":"Kristensen T.","prob":0.95},{"name":"Zappacosta","prob":0.6},{"name":"Pasalic","prob":0.51},{"name":"Ederson D.S.","prob":0.51},{"name":"Elmas","prob":0.95},{"name":"De Ketelaere","prob":0.95},{"name":"Zalewski","prob":0.51},{"name":"Krstovic","prob":0.95}],"awayXI":[{"name":"Milinkovic-Savic V.","prob":0.95},{"name":"Di Lorenzo","prob":0.95},{"name":"Rrahmani","prob":0.95},{"name":"Badiashile","prob":0.95},{"name":"Olivera","prob":0.51},{"name":"Lobotka","prob":0.95},{"name":"Gilmour","prob":0.95},{"name":"Mctominay","prob":0.95},{"name":"Politano","prob":0.95},{"name":"Hojlund","prob":0.95},{"name":"Lang","prob":0.55}],"homeOut":["Carnesecchi","Hien"],"awayOut":["Buongiorno","Vergara","Meret","Neres","Beukema","De Bruyne","Giovane"],"homeModule":"4-2-3-1","awayModule":"4-3-3"}
+  // Orari iniziali da SOS Fanta, disponibili anche al primo avvio.
+  const schedule = [
+    [
+      "Frosinone",
+      "Lazio",
+      "2026-12-18",
+      "18:30"
+    ],
+    [
+      "Lecce",
+      "Inter",
+      "2026-12-18",
+      "20:45"
+    ],
+    [
+      "Sassuolo",
+      "Parma",
+      "2026-12-19",
+      "15:00"
+    ],
+    [
+      "Milan",
+      "Como",
+      "2026-12-19",
+      "18:00"
+    ],
+    [
+      "Roma",
+      "Juventus",
+      "2026-12-19",
+      "20:45"
+    ],
+    [
+      "Fiorentina",
+      "Bologna",
+      "2026-12-20",
+      "12:30"
+    ],
+    [
+      "Torino",
+      "Cagliari",
+      "2026-12-20",
+      "15:00"
+    ],
+    [
+      "Venezia",
+      "Monza",
+      "2026-12-20",
+      "15:00"
+    ],
+    [
+      "Genoa",
+      "Udinese",
+      "2026-12-20",
+      "18:00"
+    ],
+    [
+      "Atalanta",
+      "Napoli",
+      "2026-12-20",
+      "20:45"
+    ]
   ];
   const predictions = [
     {"round":16,"home":"Frosinone","away":"Lazio","oneXtwo":"2","oneXtwoConf":0.45375301752953245,"band":"NoBet","poisson":"2","poissonConf":0.4587256753678102,"poissonBand":"NoBet","doubleChance":"X2","doubleChanceConf":0.7307880140400909,"doubleChanceBand":"NoBet","doubleChancePoisson":"X2","doubleChancePoissonConf":0.7136205649207672,"doubleChancePoissonBand":"NoBet","btts":"Gol","bttsConf":0.7485195924836318,"bttsBand":"Possible Bet","uo25":"Over 2,5","uo25Conf":0.7699393469719878,"uo25Band":"Possible Bet","uo15":"Over 1,5","uo15Conf":0.9164732144048248,"uo35":"Over 3,5","uo35Conf":0.5584463640056094,"scoreHome":1,"scoreAway":2,"scoreConf":0.08060165433105397,"scoreHomeYN":"SegnaCasa si","scoreHomeYNConf":0.8377702460816112,"scoreHomeYNBand":"C","scoreAwayYN":"SegnaTrasferta si","scoreAwayYNConf":0.9004916837675329,"scoreAwayYNBand":"A","multiTotal":"Multigoal totale 1-4","multiTotalConf":0.6186026223911144,"multiHome":"Multigoal Casa 1-4","multiHomeConf":0.803475339970052,"multiAway":"Multigoal Trasferta 1-4","multiAwayConf":0.8247523521041373,"xgHome":1.7702528865388139,"xgAway":2.2296275954879587,"bandSample":46,"bandRate":0.4782608695652174,"poissonBandSample":42,"poissonBandRate":0.5,"bttsBandSample":44,"bttsBandRate":0.5681818181818182,"uo25BandSample":44,"uo25BandRate":0.6136363636363636,"doubleChanceBandSample":43,"doubleChanceBandRate":0.7441860465116279,"doubleChancePoissonBandSample":42,"doubleChancePoissonBandRate":0.7380952380952381,"scoreHomeYNBandSample":23,"scoreHomeYNBandRate":0.782608695652174,"scoreAwayYNBandSample":13,"scoreAwayYNBandRate":0.6923076923076923},
@@ -179,7 +230,7 @@
 
   if (played.length !== 10 || upcoming.length !== 10 ||
       !played.every(f => homeGames.some(g => g.team === f.home && g.opponent === f.away)) ||
-      !upcoming.every(f => lineups.some(l => sameMatch(f, l)) && predictions.some(p => sameMatch(f, p)))) {
+      !upcoming.every(f => schedule.some(([h, a]) => h === f.home && a === f.away) && predictions.some(p => sameMatch(f, p)))) {
     throw new Error('Dati Excel G16 incompatibili con il calendario.');
   }
 
@@ -187,8 +238,8 @@
     fixture.status = 'FINISHED';
   }
   for (const fixture of upcoming) {
-    const lineup = lineups.find(l => sameMatch(fixture, l));
-    Object.assign(fixture, {date: lineup.date, time: lineup.time, status: lineup.status});
+    const [, , date, time] = schedule.find(([h, a]) => h === fixture.home && a === fixture.away);
+    Object.assign(fixture, {date, time, status: 'UPCOMING'});
   }
   data.lastRound = 15;
   data.meta = standings;
@@ -196,7 +247,6 @@
   for (const game of data.games) {
     game.oppLevel = standings[game.opponent].level;
   }
-  data.lineups = data.lineups.filter(l => l.round !== 16).concat(lineups);
   data.predictions = predictions.concat(data.predictions.filter(p => p.round !== 16));
   data.predictionRounds = [16, ...data.predictionRounds.filter(round => round !== 16)];
   data.betaSnapshot = {

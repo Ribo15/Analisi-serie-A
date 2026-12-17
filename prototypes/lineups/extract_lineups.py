@@ -1,4 +1,4 @@
-"""Estrazione sperimentale, sola lettura. Non modifica il sito o il repository."""
+"""Prepara orari, probabili formazioni e indisponibili per i controlli di pubblicazione."""
 from __future__ import annotations
 
 import json
@@ -141,6 +141,9 @@ def validate(matches: list) -> list[str]:
     if len(set(teams)) != EXPECTED_TEAMS:
         errors.append(f"Squadre uniche attese {EXPECTED_TEAMS}, trovate {len(set(teams))}")
     today = datetime.now(timezone.utc).date()
+    # Un turno può iniziare di venerdì e finire di lunedì.
+    if matches and all(date.fromisoformat(m["date"]) < today for m in matches):
+        errors.append("La fonte riporta soltanto gare di giornate passate")
     for match in matches:
         key = f'{match["home"]} - {match["away"]}'
         for side in ("homeXI", "awayXI"):
@@ -150,7 +153,7 @@ def validate(matches: list) -> list[str]:
             if len({p["name"].casefold() for p in players}) != len(players):
                 errors.append(f"{key}: nomi doppi in {side}")
         played = date.fromisoformat(match["kickoff_local"][:10])
-        if not today - timedelta(days=1) <= played <= today + timedelta(days=14):
+        if not today - timedelta(days=5) <= played <= today + timedelta(days=14):
             errors.append(f"{key}: data inattesa {played}")
         for side in ("homeOut","awayOut"):
             if any(not isinstance(n,str) or not n.strip() for n in match[side]):

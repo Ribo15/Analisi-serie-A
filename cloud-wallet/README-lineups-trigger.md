@@ -7,10 +7,16 @@ Stato: codice pubblicato. **Per effettuare l'avvio diretto dall'app è necessari
 1. Da BetWallet, dopo il login, apri **Aggiorna → Avvia aggiornamento formazioni**.
 2. Una Supabase Edge Function `trigger-lineups` verifica il token di accesso del tuo account e permette l'operazione **solo al proprietario del portafoglio ufficiale**, con limite di una richiesta ogni 2 minuti.
 3. Il server invia a GitHub una richiesta `workflow_dispatch` per `lineups-mobile-test.yml`, su `main`, usando una credenziale conservata **esclusivamente nel server Supabase**.
-4. Il workflow estrae le formazioni di SOS Fanta, verifica calendario, 10 partite/22 titolari per partita, indisponibili, coerenza con Excel e test browser. Pubblica **solo** `prototypes/lineups/lineups-latest.json` se tutte le verifiche riescono.
+4. Il workflow estrae le formazioni di SOS Fanta, controlla gli abbinamenti della giornata successiva all’ultimo turno concluso, gli orari, i 22 titolari per ciascuna delle 10 partite e gli indisponibili. Esegue i test su schermi mobili e desktop. Pubblica **solo** `prototypes/lineups/lineups-latest.json` se tutte le verifiche riescono.
 5. Il menu nell'app mostra il risultato dei controlli, poi usa **Aggiorna dati** per ricaricare il sito quando la pubblicazione GitHub Pages è completata.
 
 **Nessuna password, token GitHub o chiave service_role compare nel sito pubblico**. Gli accessi non autenticati e di account diversi sono rifiutati. Lo stato economico, le schedine e i pronostici non vengono modificati da questo aggiornamento.
+
+## Orari e ultima copia valida
+
+Per importare i turni successivi usa i risultati, la classifica e i pronostici congelati di Excel. Il calendario stagionale fornisce gli abbinamenti. Gli orari e gli undici arrivano da SOS Fanta. Per inizializzare una nuova giornata esegui il controllo delle formazioni con il nuovo turno già caricato in index.html. Includi nel calendario gli orari iniziali del JSON validato, come in beta/data-v16.js.
+
+Il browser sceglie la copia valida più recente tra GitHub Pages, il ramo main e la memoria del dispositivo. Se l'aggiornamento fallisce o la copia supera le 48 ore, mostra la data dell'ultima copia disponibile. Al primo accesso è necessaria una connessione per ottenere le formazioni.
 
 ## Una sola configurazione, da fare in privato
 

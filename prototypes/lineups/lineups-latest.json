@@ -1,6 +1,6 @@
 {
   "source": "https://www.sosfanta.com/lista-formazioni/probabili-formazioni-serie-a/",
-  "generated_at_utc": "2026-12-29T14:55:00.419775+00:00",
+  "generated_at_utc": "2026-12-31T10:00:51.499329+00:00",
   "lineups": [
     {
       "home": "Cagliari",
@@ -30,7 +30,7 @@
         },
         {
           "name": "Sugawara",
-          "prob": 0.95
+          "prob": 0.51
         },
         {
           "name": "Romano",
@@ -54,7 +54,7 @@
         },
         {
           "name": "Mendy P.",
-          "prob": 0.55
+          "prob": 0.95
         }
       ],
       "awayXI": [
@@ -64,11 +64,11 @@
         },
         {
           "name": "Ehizibue",
-          "prob": 0.55
+          "prob": 0.51
         },
         {
           "name": "Marcandalli",
-          "prob": 0.55
+          "prob": 0.51
         },
         {
           "name": "Vasquez",
@@ -91,8 +91,8 @@
           "prob": 0.51
         },
         {
-          "name": "Messias",
-          "prob": 0.55
+          "name": "Baldanzi",
+          "prob": 0.51
         },
         {
           "name": "Traorè Hj.",
@@ -108,11 +108,13 @@
         "Liteta",
         "Kofler",
         "Kevin Carlos",
-        "Mina"
+        "Mina",
+        "Nzola"
       ],
       "awayOut": [
         "Colombo",
-        "Robinho Junior"
+        "Robinho Junior",
+        "Messias"
       ]
     },
     {
@@ -131,7 +133,7 @@
         },
         {
           "name": "Patterson",
-          "prob": 0.95
+          "prob": 0.55
         },
         {
           "name": "Comuzzo",
@@ -249,7 +251,7 @@
         },
         {
           "name": "Dodò",
-          "prob": 0.51
+          "prob": 0.95
         },
         {
           "name": "Dragusin",
@@ -269,7 +271,7 @@
         },
         {
           "name": "Fagioli",
-          "prob": 0.51
+          "prob": 0.95
         },
         {
           "name": "Brescianini",
@@ -277,7 +279,7 @@
         },
         {
           "name": "Mastantuono",
-          "prob": 0.95
+          "prob": 0.51
         },
         {
           "name": "Njie",
@@ -311,7 +313,7 @@
         },
         {
           "name": "Taylor K.",
-          "prob": 0.7
+          "prob": 0.95
         },
         {
           "name": "Belahyane",
@@ -369,8 +371,8 @@
           "prob": 0.95
         },
         {
-          "name": "Hermoso",
-          "prob": 0.95
+          "name": "Koulierakis",
+          "prob": 0.51
         },
         {
           "name": "Lulli",
@@ -449,7 +451,8 @@
       ],
       "homeOut": [
         "Mancini",
-        "Molina N."
+        "Molina N.",
+        "Hermoso"
       ],
       "awayOut": [
         "Kone B.",
@@ -617,7 +620,7 @@
         },
         {
           "name": "Mkhitaryan",
-          "prob": 0.55
+          "prob": 0.51
         },
         {
           "name": "Diouf",
@@ -688,115 +691,6 @@
         "Leysen F.",
         "Russo A.",
         "Berardi"
-      ]
-    },
-    {
-      "home": "Udinese",
-      "away": "Atalanta",
-      "kickoff_local": "2027-01-03T15:00",
-      "date": "2027-01-03",
-      "time": "15:00",
-      "homeModule": "3-4-2-1",
-      "awayModule": "4-2-3-1",
-      "source": "SOS Fanta",
-      "homeXI": [
-        {
-          "name": "Okoye",
-          "prob": 0.95
-        },
-        {
-          "name": "Palma",
-          "prob": 0.55
-        },
-        {
-          "name": "Kabasele",
-          "prob": 0.55
-        },
-        {
-          "name": "Solet",
-          "prob": 0.95
-        },
-        {
-          "name": "Abankwah",
-          "prob": 0.95
-        },
-        {
-          "name": "Lovric",
-          "prob": 0.51
-        },
-        {
-          "name": "Karlstrom",
-          "prob": 0.95
-        },
-        {
-          "name": "Kamara H.",
-          "prob": 0.95
-        },
-        {
-          "name": "Zaniolo",
-          "prob": 0.95
-        },
-        {
-          "name": "Ekkelenkamp",
-          "prob": 0.95
-        },
-        {
-          "name": "Bayo V.",
-          "prob": 0.51
-        }
-      ],
-      "awayXI": [
-        {
-          "name": "Sportiello",
-          "prob": 0.95
-        },
-        {
-          "name": "Bellanova",
-          "prob": 0.95
-        },
-        {
-          "name": "Scalvini",
-          "prob": 0.95
-        },
-        {
-          "name": "Kristensen T.",
-          "prob": 0.95
-        },
-        {
-          "name": "Zappacosta",
-          "prob": 0.95
-        },
-        {
-          "name": "Pasalic",
-          "prob": 0.51
-        },
-        {
-          "name": "Kessiè",
-          "prob": 0.51
-        },
-        {
-          "name": "Elmas",
-          "prob": 0.6
-        },
-        {
-          "name": "De Ketelaere",
-          "prob": 0.95
-        },
-        {
-          "name": "Zalewski",
-          "prob": 0.6
-        },
-        {
-          "name": "Krstovic",
-          "prob": 0.95
-        }
-      ],
-      "homeOut": [
-        "Davis K."
-      ],
-      "awayOut": [
-        "Carnesecchi",
-        "Hien"
       ]
     },
     {
@@ -901,7 +795,6 @@
         }
       ],
       "homeOut": [
-        "Rodriguez Je.",
         "Kean",
         "Addai"
       ],
@@ -912,6 +805,115 @@
         "Penev",
         "Ilic",
         "Pierotti"
+      ]
+    },
+    {
+      "home": "Udinese",
+      "away": "Atalanta",
+      "kickoff_local": "2027-01-03T15:00",
+      "date": "2027-01-03",
+      "time": "15:00",
+      "homeModule": "3-4-2-1",
+      "awayModule": "4-2-3-1",
+      "source": "SOS Fanta",
+      "homeXI": [
+        {
+          "name": "Okoye",
+          "prob": 0.95
+        },
+        {
+          "name": "Palma",
+          "prob": 0.55
+        },
+        {
+          "name": "Kabasele",
+          "prob": 0.55
+        },
+        {
+          "name": "Solet",
+          "prob": 0.95
+        },
+        {
+          "name": "Abankwah",
+          "prob": 0.95
+        },
+        {
+          "name": "Lovric",
+          "prob": 0.51
+        },
+        {
+          "name": "Karlstrom",
+          "prob": 0.95
+        },
+        {
+          "name": "Kamara H.",
+          "prob": 0.95
+        },
+        {
+          "name": "Zaniolo",
+          "prob": 0.95
+        },
+        {
+          "name": "Ekkelenkamp",
+          "prob": 0.95
+        },
+        {
+          "name": "Gueye",
+          "prob": 0.51
+        }
+      ],
+      "awayXI": [
+        {
+          "name": "Sportiello",
+          "prob": 0.95
+        },
+        {
+          "name": "Bellanova",
+          "prob": 0.95
+        },
+        {
+          "name": "Scalvini",
+          "prob": 0.95
+        },
+        {
+          "name": "Kristensen T.",
+          "prob": 0.95
+        },
+        {
+          "name": "Zappacosta",
+          "prob": 0.95
+        },
+        {
+          "name": "Ederson D.S.",
+          "prob": 0.95
+        },
+        {
+          "name": "Kessiè",
+          "prob": 0.95
+        },
+        {
+          "name": "Elmas",
+          "prob": 0.6
+        },
+        {
+          "name": "De Ketelaere",
+          "prob": 0.95
+        },
+        {
+          "name": "Zalewski",
+          "prob": 0.6
+        },
+        {
+          "name": "Krstovic",
+          "prob": 0.95
+        }
+      ],
+      "homeOut": [
+        "Davis K."
+      ],
+      "awayOut": [
+        "Carnesecchi",
+        "Hien"
       ]
     },
     {
@@ -941,7 +943,7 @@
           "prob": 0.95
         },
         {
-          "name": "Diallo O.",
+          "name": "Britschgi",
           "prob": 0.51
         },
         {
@@ -962,11 +964,11 @@
         },
         {
           "name": "Lontani",
-          "prob": 0.51
+          "prob": 0.55
         },
         {
           "name": "Elphege",
-          "prob": 0.7
+          "prob": 0.95
         }
       ],
       "awayXI": [
@@ -975,8 +977,8 @@
           "prob": 0.95
         },
         {
-          "name": "Marianucci",
-          "prob": 0.51
+          "name": "Di Lorenzo",
+          "prob": 0.95
         },
         {
           "name": "Marin R.",
@@ -1000,7 +1002,7 @@
         },
         {
           "name": "Olivera",
-          "prob": 0.95
+          "prob": 0.55
         },
         {
           "name": "Politano",
@@ -1012,14 +1014,14 @@
         },
         {
           "name": "Lang",
-          "prob": 0.95
+          "prob": 0.51
         }
       ],
       "homeOut": [
+        "Tourè E.",
         "Valenti",
         "De Martis",
         "Diego Carlos",
-        "Britschgi",
         "Almqvist"
       ],
       "awayOut": [
@@ -1029,9 +1031,7 @@
         "Beukema",
         "De Bruyne",
         "Giovane",
-        "Rrahmani",
-        "Lucca",
-        "Di Lorenzo"
+        "Rrahmani"
       ]
     },
     {
@@ -1077,7 +1077,7 @@
           "prob": 0.95
         },
         {
-          "name": "Mbangula",
+          "name": "Bernardeschi",
           "prob": 0.51
         },
         {
@@ -1139,7 +1139,6 @@
         "Enem",
         "Holm",
         "Ferguson",
-        "Orsolini",
         "Dovbyk"
       ],
       "awayOut": [
